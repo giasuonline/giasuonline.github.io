@@ -474,6 +474,50 @@ mark{background:transparent;color:inherit;box-shadow:inset 0 -.5em 0 color-mix(i
 .iq-rv .ok{color:#14724a}.iq-rv .no{color:#b3261e}
 @media(max-width:600px){.iq-score{font-size:3rem}.iq-q{font-size:1.05rem}.iq-rank th:nth-child(5),.iq-rank td:nth-child(5){display:none}}
 #iqRank{overflow-x:auto}.iq-rank{max-width:100%;box-sizing:border-box}@media(max-width:600px){.iq-rank th,.iq-rank td{padding:6px 4px;font-size:.85rem}.iq-rank th:nth-child(6),.iq-rank td:nth-child(6){display:none}}
+.tp-wrap{padding:18px;max-width:980px;margin:0 auto;background:radial-gradient(circle at 50% 0,#1e3a8a,#0b1437 70%);color:#f8fafc;border:2px solid #d4a017}
+.tp-wrap h3{margin:0 0 8px;color:#fcd34d;font-size:1.5rem}
+.tp-wrap .f{color:#f8fafc}.tp-wrap .f input{background:rgba(255,255,255,.1);color:#fff;border:2px solid #d4a017}
+.tp-wrap .iq-note,.tp-wrap .msg{color:#cbd5e1}.tp-wrap .msg.err{color:#fca5a5}
+.tp-top{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.tp-top em{font-style:normal;color:#fcd34d}
+.tp-grid{display:grid;grid-template-columns:1fr 210px;gap:16px}
+.tp-ll{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tp-l{font:inherit;font-weight:800;cursor:pointer;padding:8px 14px;border-radius:99px;border:2px solid #d4a017;background:rgba(212,160,23,.15);color:#fde68a}
+.tp-l:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.tp-q{font-size:1.2rem;font-weight:700;line-height:1.5;padding:16px 18px;border-radius:14px;border:2px solid #d4a017;background:linear-gradient(180deg,#1e40af,#0f1f5c);margin-bottom:12px}
+.tp-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tp-opt{font:inherit;text-align:left;cursor:pointer;padding:12px 14px;border-radius:99px;border:2px solid #d4a017;background:linear-gradient(180deg,#1e3a8a,#0b1437);color:#fff;display:flex;gap:10px;align-items:center;min-height:48px}
+.tp-opt b{color:#fcd34d;flex:none}
+.tp-opt:hover:not([disabled]){background:#1d4ed8}
+.tp-opt.sel{background:linear-gradient(180deg,#f59e0b,#b45309);border-color:#fde68a}
+.tp-opt.lock{background:linear-gradient(180deg,#f59e0b,#b45309);animation:tpb .4s steps(2) infinite}
+.tp-opt.right{background:linear-gradient(180deg,#16a34a,#14532d);border-color:#86efac;opacity:1}
+.tp-opt.bad{background:linear-gradient(180deg,#dc2626,#7f1d1d);border-color:#fca5a5;opacity:1}
+.tp-opt.hid{visibility:hidden}
+.tp-opt:disabled{opacity:.9;cursor:default}
+.tp-opt:focus-visible,.tp-l:focus-visible{outline:3px solid #fcd34d;outline-offset:2px}
+@keyframes tpb{50%{filter:brightness(1.4)}}
+@media (prefers-reduced-motion:reduce){.tp-opt.lock{animation:none}}
+.tp-help{min-height:1.2em;margin:12px 0 0;font-size:.95rem}
+.tp-poll{display:grid;gap:6px;margin-top:6px}
+.tp-poll div{display:grid;grid-template-columns:22px 1fr 44px;gap:8px;align-items:center}
+.tp-poll i{display:block;height:14px;border-radius:4px;background:linear-gradient(90deg,#fcd34d,#f59e0b)}
+.tp-poll em{font-style:normal;font-size:.85rem}
+.tp-wrap .pbtn{background:transparent;color:#f8fafc;border:2px solid #94a3b8}
+.tp-wrap .pbtn:disabled{opacity:.4}
+.tp-wrap .oly-fb{color:#fde68a}
+.tp-lad{list-style:none;margin:0;padding:8px;border-radius:12px;background:rgba(0,0,0,.35);display:flex;flex-direction:column;gap:3px;align-self:start}
+.tp-lad li{display:flex;justify-content:space-between;gap:6px;padding:3px 8px;border-radius:6px;font-size:.85rem;color:#fcd34d}
+.tp-lad li.ms{color:#fff;font-weight:800}
+.tp-lad li.done{opacity:.55}
+.tp-lad li.cur{background:#f59e0b;color:#1f1300;font-weight:800}
+.tp-end{text-align:center;padding:8px 0}
+.tp-money{font-size:2.6rem;font-weight:900;color:#fcd34d}
+.tp-title{font-size:1.3rem;font-weight:800;margin:4px 0}
+.tp-end .iq-score{font-size:1.4rem;font-weight:800;margin:6px 0;color:#fff!important}
+.tp-wrap .iq-stats span{color:#e2e8f0}
+.tp-wrap .iq-rv{color:#f8fafc}
+@media(max-width:760px){.tp-grid{grid-template-columns:1fr}.tp-lad{display:none}.tp-opts{grid-template-columns:1fr}}
 .oly-wrap{padding:20px;max-width:860px;margin:0 auto}
 .oly-wrap h3{margin:0 0 8px}
 .oly-hd{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
@@ -542,7 +586,7 @@ section:fullscreen,section:-webkit-full-screen{overflow:auto;padding:12px;box-si
   <a class="cta" href="#lich">Lịch ôn 8 tuần</a>
 </div></header>
 <nav class="nav" aria-label="Menu chính"><div class="in">
-  <a class="nv-leo" href="#olympia">🏔️ Leo núi<i>MỚI</i></a><a class="nv-thi" href="#phong-thi-cn">🏆 Phòng thi chính thức</a><a href="#mon-hoc">Môn học</a><a href="#cay">Cây kiến thức</a><a href="#de-thi">Tạo đề thi</a><a href="#cuoi-ky">Đề cuối kì I, II</a><a href="#do-vui">Đố vui IQ</a><a href="#phong-thi">Làm đề mẫu</a><a href="#lich">Lịch ôn 8 tuần</a><a href="#huong-dan">Hướng dẫn ôn tập</a></div></nav>
+  <a class="nv-leo" href="#olympia">🏔️ Leo núi<i>MỚI</i></a><a class="nv-thi" href="#phong-thi-cn">🏆 Phòng thi chính thức</a><a href="#mon-hoc">Môn học</a><a href="#cay">Cây kiến thức</a><a href="#de-thi">Tạo đề thi</a><a href="#cuoi-ky">Đề cuối kì I, II</a><a href="#do-vui">🎩 Triệu phú IQ</a><a href="#phong-thi">Làm đề mẫu</a><a href="#lich">Lịch ôn 8 tuần</a><a href="#huong-dan">Hướng dẫn ôn tập</a></div></nav>
 
 <div class="hero" id="top"><div class="in grid">
   <aside class="card cats" aria-label="Các môn học">
@@ -665,12 +709,12 @@ section:fullscreen,section:-webkit-full-screen{overflow:auto;padding:12px;box-si
 </div></section>
 
 <section id="do-vui"><div class="in">
-  <h2 class="h">Đố vui trí tuệ</h2>
-  <p class="sub">20 câu đố logic, dãy số, tương tự và tìm điểm khác biệt, độ khó tăng dần. Có chấm điểm, đánh giá theo chỉ số IQ vui và bảng xếp hạng. Mỗi lượt chơi có bộ câu hỏi khác nhau.</p>
+  <h2 class="h">🎩 Triệu phú IQ</h2>
+  <p class="sub">Trò chơi kiểu "Ai là triệu phú": 15 câu hỏi trí tuệ từ dễ đến khó, 3 quyền trợ giúp, 3 cột mốc an toàn và mức thưởng ảo lên tới 150.000.000₫. Có chỉ số IQ vui và bảng xếp hạng.</p>
   <p class="sub"><a href="#olympia">🏔️ Dành cho nhà leo núi: thử thách kiểu "Đường lên đỉnh" ở ngay bên dưới →</a></p>
   <button type="button" class="gs-fsopen">⛶ Toàn màn hình</button>
   <div id="iqRoom"></div>
-  <div class="card iq-rank"><h3>Bảng xếp hạng IQ</h3><div id="iqRank"></div></div>
+  <div class="card iq-rank"><h3>Bảng xếp hạng Triệu phú IQ</h3><div id="iqRank"></div></div>
 </div></section>
 
 <section id="olympia"><div class="in">
@@ -1468,47 +1512,62 @@ clearInterval(tmr);clearInterval(tm);
       pool.sort(function(x,y){return seenIdx(x[0]+"|"+x[1][0])-seenIdx(y[0]+"|"+y[1][0])});return pool.slice(0,n)}
     function genU(kinds){var q,t=0;do{q=gen(kinds[ri(0,kinds.length-1)])}while(seenIdx(q[0]+"|"+q[1][0])>=0&&t++<30);return q}
     function build(){
-      var qs=[genU([1,9]),genU([1,9])].concat(pick(AN,1,2),pick(OD,1,2),pick(LG,1,1));
-      qs=qs.concat([genU([2,3]),genU([3,8])],pick(AN,2,2),pick(OD,2,2),pick(LG,2,2));
-      qs=qs.concat([genU([4,5,6,7]),genU([4,5,6,7])],pick(LG,3,2),pick(AN,3,1));
+      var G1=[genU([1,9]),genU([1,9])].concat(pick(AN,1,2),pick(OD,1,1)),G2=[genU([2,3]),genU([3,8])].concat(pick(AN,2,1),pick(OD,2,1),pick(LG,2,1)),G3=[genU([4,5,7]),genU([4,5,6,7])].concat(pick(LG,3,2),pick(AN,3,1));
+      var qs=[];[[G1,[1,9]],[G2,[2,3,8]],[G3,[4,5,7]]].forEach(function(p){var g=p[0].filter(Boolean);while(g.length<5)g.push(genU(p[1]));qs=qs.concat(shuf(g).slice(0,5))});
       qs.forEach(function(x){SEEN.push(x[0]+"|"+x[1][0])});SEEN=SEEN.slice(-260);LSs("gs_iq_seen",SEEN);
       return qs.map(function(x){var o=x[1].slice(),c=o[0],sh=shuf(o);return {q:x[0],o:sh,k:sh.indexOf(c),d:x[2]}})}
+    var PR=[200000,400000,600000,1000000,2000000,3000000,6000000,10000000,14000000,22000000,30000000,40000000,60000000,85000000,150000000];
+    function money(n){return n.toLocaleString("vi-VN")+"₫"}
     function label(iq){return iq>=145?["Thiên tài","#7a46c2"]:iq>=130?["Xuất sắc","#2455c9"]:iq>=115?["Khá cao","#2e9e5b"]:iq>=100?["Trung bình khá","#4c8f2e"]:iq>=85?["Trung bình","#b86e00"]:["Cần luyện thêm","#c0392b"]}
-    function calc(qs,ans){var w=0,t=0,ok=0;qs.forEach(function(q,i){t+=q.d;if(ans[i]===q.k){w+=q.d;ok++}});var adj=Math.max(0,(w/t-0.25)/0.75);return {iq:Math.round(70+80*adj),ok:ok}}
-    function recs(){return LSg("gs_iq",[])}
-    function rank(){var best={};recs().forEach(function(r){var k=r.n.toLowerCase().trim()+"|"+r.c.toLowerCase().trim();var b=best[k];if(!b||r.iq>b.iq||(r.iq===b.iq&&r.sec<b.sec))best[k]=r});
-      var a=Object.keys(best).map(function(k){return best[k]});a.sort(function(x,y){return y.iq-x.iq||x.sec-y.sec||(x.ts<y.ts?-1:1)});var rk=0;a.forEach(function(r,i){if(i===0||r.iq!==a[i-1].iq||r.sec!==a[i-1].sec)rk=i+1;r.rk=rk});return a}
+    function titleOf(w){return w>=150000000?"👑 Vô địch Triệu phú IQ":w>=60000000?"💎 Siêu triệu phú":w>=22000000?"🥇 Triệu phú thông thái":w>=6000000?"🥈 Triệu phú trẻ":w>=1000000?"🥉 Triệu phú IQ":w>=200000?"🌱 Tân binh":"⛺ Khởi đầu"}
+    function recs(){return LSg("gs_tp",[])}
+    function rank(){var best={};recs().forEach(function(r){var k=r.n.toLowerCase().trim()+"|"+r.c.toLowerCase().trim();var b=best[k];if(!b||r.pz>b.pz||(r.pz===b.pz&&(r.iq>b.iq||(r.iq===b.iq&&r.sec<b.sec))))best[k]=r});
+      var a=Object.keys(best).map(function(k){return best[k]});a.sort(function(x,y){return y.pz-x.pz||y.iq-x.iq||x.sec-y.sec||(x.ts<y.ts?-1:1)});var rk=0;a.forEach(function(r,i){if(i===0||r.pz!==a[i-1].pz||r.iq!==a[i-1].iq||r.sec!==a[i-1].sec)rk=i+1;r.rk=rk});return a}
     function drawRank(me){var a=rank();
-      $("iqRank").innerHTML=a.length?'<table><thead><tr><th>Hạng</th><th>Họ và tên</th><th>Lớp</th><th>IQ</th><th>Đúng</th><th>Thời gian</th></tr></thead><tbody>'+a.slice(0,50).map(function(r){var m=r.rk===1?"🥇 ":r.rk===2?"🥈 ":r.rk===3?"🥉 ":"";return '<tr'+(me&&r.ts===me?' class="me"':'')+'><td>'+m+r.rk+'</td><td>'+esc(r.n)+'</td><td>'+esc(r.c)+'</td><td><b>'+r.iq+'</b></td><td>'+r.ok+'/20</td><td>'+fmt(r.sec)+'</td></tr>'}).join("")+'</tbody></table>':'<p class="msg">Chưa có ai chơi. Hãy là người đầu tiên!</p>'}
-    var QS=[],ans=[],qi=0,t0=0,tm=null,LIMIT=20*60,player=null;
-    function intro(){clearInterval(tm);
-      $("iqRoom").innerHTML='<div class="card iq-wrap"><h3>Sẵn sàng thử thách?</h3><p>20 câu, 20 phút. Câu càng khó càng được nhiều điểm. Em có thể quay lại sửa đáp án trước khi nộp.</p><div class="fr"><label class="f">Họ và tên<input type="text" id="iqName" maxlength="60" placeholder="Nguyễn Văn A" autocomplete="off"></label><label class="f">Lớp / Trường<input type="text" id="iqCls" maxlength="40" placeholder="Ví dụ: 6A1" autocomplete="off"></label></div><div class="iq-act"><button type="button" class="pgo" id="iqGo">Bắt đầu chơi</button></div><p class="msg err" id="iqErr"></p><p class="iq-note">Chỉ số IQ ở đây chỉ mang tính giải trí, tính từ điểm của trò chơi này. Đây không phải bài kiểm tra IQ chính thức.</p></div>';
+      $("iqRank").innerHTML=a.length?'<table><thead><tr><th>Hạng</th><th>Họ và tên</th><th>Lớp</th><th>Tiền thưởng</th><th>IQ</th><th>Đúng</th><th>Thời gian</th></tr></thead><tbody>'+a.slice(0,50).map(function(r){var m=r.rk===1?"🥇 ":r.rk===2?"🥈 ":r.rk===3?"🥉 ":"";return '<tr'+(me&&r.ts===me?' class="me"':'')+'><td>'+m+r.rk+'</td><td>'+esc(r.n)+'</td><td>'+esc(r.c)+'</td><td><b>'+money(r.pz)+'</b></td><td>'+r.iq+'</td><td>'+r.ok+'/15</td><td>'+fmt(r.sec)+'</td></tr>'}).join("")+'</tbody></table>':'<p class="msg">Chưa có ai chơi. Hãy là người đầu tiên!</p>'}
+    var QS=[],G=null,player=null;
+    function intro(){G=null;
+      $("iqRoom").innerHTML='<div class="card tp-wrap"><h3>🎩 Triệu phú IQ</h3><p>Trả lời đúng <b>15 câu hỏi</b> liên tiếp để leo lên mức thưởng <b>150.000.000₫</b> (tiền ảo, chỉ để vui). Câu càng về sau càng khó. Có 3 cột mốc an toàn ở <b>câu 5, câu 10, câu 15</b>: trả lời sai, em vẫn giữ tiền ở cột mốc gần nhất. Em có thể <b>dừng cuộc chơi</b> bất cứ lúc nào để nhận số tiền đã có.</p><p><b>3 quyền trợ giúp:</b> 50:50 · Hỏi khán giả · Gọi điện thoại cho người thân (mỗi quyền dùng một lần).</p><div class="fr"><label class="f">Họ và tên<input type="text" id="iqName" maxlength="60" placeholder="Nguyễn Văn A" autocomplete="off"></label><label class="f">Lớp / Trường<input type="text" id="iqCls" maxlength="40" placeholder="Ví dụ: 6A1" autocomplete="off"></label></div><div class="iq-act"><button type="button" class="pgo" id="iqGo">🎩 Bắt đầu chơi</button></div><p class="msg err" id="iqErr"></p><p class="iq-note">Chỉ số IQ ở đây chỉ mang tính giải trí. Đây không phải bài kiểm tra IQ chính thức, và tiền thưởng là tiền ảo.</p></div>';
+      if(player){$("iqName").value=player.n;$("iqCls").value=player.c==="—"?"":player.c}
       $("iqGo").onclick=function(){var n=$("iqName").value.trim();if(!n){$("iqErr").textContent="Hãy nhập họ và tên.";return}player={n:n,c:$("iqCls").value.trim()||"—"};start()}}
-    function start(){QS=build();ans=QS.map(function(){return -1});qi=0;t0=Date.now();clearInterval(tm);tm=setInterval(tick,1000);draw()}
-    function tick(){var left=LIMIT-Math.round((Date.now()-t0)/1000);var el=$("iqTm");if(!el){clearInterval(tm);return}if(left<=0){fin();return}el.textContent=fmt(left)}
-    function draw(){var q=QS[qi],done=ans.filter(function(x){return x>=0}).length;
-      $("iqRoom").innerHTML='<div class="card iq-wrap"><div class="iq-top"><b>Câu '+(qi+1)+'/20</b><div class="iq-pb"><i style="width:'+(100*done/20)+'%"></i></div><span class="iq-tm" id="iqTm" role="timer">'+fmt(Math.max(0,LIMIT-Math.round((Date.now()-t0)/1000)))+'</span></div>'
-        +'<span class="iq-lv">'+["","Dễ","Vừa","Khó"][q.d]+'</span><div class="iq-q">'+esc(q.q)+'</div><div class="iq-opts" role="group">'+q.o.map(function(o,j){return '<button type="button" class="iq-opt'+(ans[qi]===j?' on':'')+'" data-o="'+j+'"><b>'+"ABCD"[j]+'</b><span>'+esc(o)+'</span></button>'}).join("")+'</div>'
-        +'<div class="iq-act"><button type="button" class="pbtn" id="iqPrev"'+(qi?'':' disabled')+'>‹ Câu trước</button><button type="button" class="pbtn" id="iqNext"'+(qi<19?'':' disabled')+'>Câu sau ›</button><button type="button" class="pgo" id="iqSub">Nộp bài</button></div>'
-        +'<div class="iq-grid">'+QS.map(function(_,i){return '<button type="button" data-n="'+i+'" class="'+(ans[i]>=0?'d ':'')+(i===qi?'cur':'')+'" aria-label="Câu '+(i+1)+'">'+(i+1)+'</button>'}).join("")+'</div></div>';
+    function start(){QS=build();G={i:0,sel:-1,locked:false,hid:[],used:{f:0,a:0,p:0},help:"",t0:Date.now(),stop:0};draw()}
+    function wrong(q){var r=[];q.o.forEach(function(_,j){if(j!==q.k&&G.hid.indexOf(j)<0)r.push(j)});return r}
+    function aud(q){var alive=[0,1,2,3].filter(function(j){return G.hid.indexOf(j)<0}),pc=[[60,85],[45,70],[30,55]][q.d-1],top=ri(pc[0],pc[1]),swap=Math.random()<[.02,.05,.15][q.d-1],lead=q.k;
+      if(swap){var w=wrong(q);lead=w[ri(0,w.length-1)]}
+      var rest=alive.filter(function(j){return j!==lead}),left=100-top,pr={};pr[lead]=top;rest.forEach(function(j,i){var v=i===rest.length-1?left:ri(0,left);pr[j]=v;left-=v});
+      return '<b>📊 Ý kiến khán giả</b><div class="tp-poll">'+alive.map(function(j){return '<div><span>'+"ABCD"[j]+'</span><i style="width:'+pr[j]+'%"></i><em>'+pr[j]+'%</em></div>'}).join("")+'</div>'}
+    function phone(q){var conf=[.92,.72,.5][q.d-1],right=Math.random()<conf,alive=[0,1,2,3].filter(function(j){return G.hid.indexOf(j)<0}),pick_=right?q.k:(function(){var w=wrong(q);return w[ri(0,w.length-1)]})();
+      var sure=q.d===1?"Câu này dễ, mình chắc chắn là":q.d===2?"Mình nghĩ là":"Mình không chắc lắm, nhưng nghiêng về";return '<b>📞 Người thân nói:</b> “'+sure+' đáp án <b>'+"ABCD"[pick_]+'</b>.”'}
+    function draw(){var q=QS[G.i],i=G.i,n=G.i;
+      var ladder='<ol class="tp-lad">'+PR.map(function(p,k){var cls=(k<i?'done ':'')+(k===i?'cur ':'')+((k===4||k===9||k===14)?'ms':'');return '<li class="'+cls+'"><span>'+(k+1)+'</span><b>'+money(p)+'</b></li>'}).reverse().join("")+'</ol>';
+      var won=i>0?PR[i-1]:0;
+      $("iqRoom").innerHTML='<div class="card tp-wrap"><div class="tp-top"><b>Câu '+(i+1)+'/15</b><span>Giá trị: <em>'+money(PR[i])+'</em></span><span>Đang có: <em>'+money(won)+'</em></span></div><div class="tp-grid"><div class="tp-main">'
+        +'<div class="tp-ll"><button type="button" class="tp-l" id="tpF"'+(G.used.f||G.locked?' disabled':'')+'>50:50</button><button type="button" class="tp-l" id="tpA"'+(G.used.a||G.locked?' disabled':'')+'>📊 Khán giả</button><button type="button" class="tp-l" id="tpP"'+(G.used.p||G.locked?' disabled':'')+'>📞 Người thân</button></div>'
+        +'<div class="tp-q">'+esc(q.q)+'</div><div class="tp-opts">'+q.o.map(function(o,j){var h=G.hid.indexOf(j)>=0;return '<button type="button" class="tp-opt'+(G.sel===j?' sel':'')+(h?' hid':'')+'" data-o="'+j+'"'+(h||G.locked?' disabled':'')+'><b>'+"ABCD"[j]+'</b><span>'+(h?'':esc(o))+'</span></button>'}).join("")+'</div>'
+        +'<div class="tp-help" id="tpHelp" aria-live="polite">'+G.help+'</div><div class="iq-act"><button type="button" class="pgo" id="tpLock"'+(G.sel<0||G.locked?' disabled':'')+'>✔ Chốt đáp án</button><button type="button" class="pbtn" id="tpStop"'+(G.locked?' disabled':'')+'>🛑 Dừng cuộc chơi'+(i>0?' (nhận '+money(won)+')':'')+'</button></div><div class="oly-fb" id="tpFb" aria-live="polite"></div></div>'+ladder+'</div></div>';
       var R=$("iqRoom");
-      R.querySelectorAll(".iq-opt").forEach(function(b){b.onclick=function(){ans[qi]=+b.dataset.o;if(qi<19){qi++}draw()}});
-      R.querySelectorAll(".iq-grid button").forEach(function(b){b.onclick=function(){qi=+b.dataset.n;draw()}});
-      $("iqPrev").onclick=function(){if(qi>0){qi--;draw()}};$("iqNext").onclick=function(){if(qi<19){qi++;draw()}};
-      $("iqSub").onclick=function(){var un=ans.filter(function(x){return x<0}).length;if(un&&!$("iqSub").dataset.arm){$("iqSub").dataset.arm="1";var sb=$("iqSub"),tx=sb.textContent;sb.textContent="Còn "+un+" câu trống. Bấm lần nữa để nộp";setTimeout(function(){if(sb){delete sb.dataset.arm;sb.textContent=tx}},6000);return}fin()}}
-    function fin(){clearInterval(tm);var sec=Math.min(LIMIT,Math.round((Date.now()-t0)/1000)),c=calc(QS,ans),lb=label(c.iq);
-      var r={n:player.n,c:player.c,iq:c.iq,ok:c.ok,sec:sec,ts:new Date().toISOString()};var a=recs();a.push(r);LSs("gs_iq",a);
-      var pos=Math.min(100,Math.max(0,(c.iq-70)/80*100)),rk=rank().filter(function(x){return x.ts===r.ts||(x.n.toLowerCase()===r.n.toLowerCase()&&x.c.toLowerCase()===r.c.toLowerCase())})[0];
-      $("iqRoom").innerHTML='<div class="card iq-wrap"><div class="iq-big"><div class="msg">'+esc(r.n)+' · '+esc(r.c)+'</div><div class="iq-score" style="color:'+lb[1]+'">'+c.iq+'</div><div class="iq-lab" style="color:'+lb[1]+'">'+lb[0]+'</div>'
-        +'<div class="iq-gauge" style="color:'+lb[1]+'"><i style="left:calc('+pos+'% - 3px)"></i></div><div class="iq-sc"><span>70</span><span>85</span><span>100</span><span>115</span><span>130</span><span>150</span></div>'
-        +'<div class="iq-stats"><span>Số câu đúng <b>'+c.ok+'/20</b></span><span>Thời gian <b>'+fmt(sec)+'</b></span><span>Xếp hạng <b>'+(rk?rk.rk+'/'+rank().length:'—')+'</b></span></div></div>'
-        +'<div class="iq-act" style="justify-content:center"><button type="button" class="pgo" id="iqAgain">Chơi lại (câu hỏi mới)</button><button type="button" class="pbtn" id="iqRv">Xem đáp án</button></div><div id="iqRvBox"></div><p class="iq-note">Chỉ số IQ vui chỉ mang tính giải trí, không phải kết quả kiểm tra IQ chính thức.</p></div>';
+      R.querySelectorAll(".tp-opt").forEach(function(b){b.onclick=function(){if(G.locked)return;G.sel=+b.dataset.o;draw()}});
+      $("tpF").onclick=function(){if(G.used.f)return;G.used.f=1;var w=shuf(wrong(q)).slice(0,2);G.hid=G.hid.concat(w);if(G.hid.indexOf(G.sel)>=0)G.sel=-1;G.help='<b>50:50</b>: đã loại bỏ 2 đáp án sai.';draw()};
+      $("tpA").onclick=function(){if(G.used.a)return;G.used.a=1;G.help=aud(q);draw()};
+      $("tpP").onclick=function(){if(G.used.p)return;G.used.p=1;G.help=phone(q);draw()};
+      $("tpStop").onclick=function(){var b=$("tpStop");if(!b.dataset.arm){b.dataset.arm="1";b.textContent="⚠️ Bấm lần nữa để dừng và nhận "+money(won);setTimeout(function(){if(document.body.contains(b)&&b.dataset.arm){delete b.dataset.arm;b.textContent="🛑 Dừng cuộc chơi"+(i>0?" (nhận "+money(won)+")":"")}},6000);return}fin("stop",i)};
+      $("tpLock").onclick=function(){if(G.sel<0||G.locked)return;G.locked=true;var bs=R.querySelectorAll(".tp-opt");bs.forEach(function(b){b.disabled=true;if(+b.dataset.o===G.sel)b.classList.add("lock")});$("tpLock").disabled=true;$("tpStop").disabled=true;["tpF","tpA","tpP"].forEach(function(x){$(x).disabled=true});$("tpFb").textContent="Đáp án của em là "+"ABCD"[G.sel]+". Chúng ta cùng xem nào…";
+        setTimeout(function(){var ok=G.sel===q.k;bs.forEach(function(b){var j=+b.dataset.o;b.classList.remove("lock");if(j===q.k)b.classList.add("right");else if(j===G.sel)b.classList.add("bad")});$("tpFb").textContent=ok?["Chính xác! 🎉","Đúng rồi! 👏","Quá đỉnh! ✨"][ri(0,2)]:"Rất tiếc, đáp án đúng là "+"ABCD"[q.k]+". 😢";
+          setTimeout(function(){if(ok){if(i===14){if(window.__gsConfetti)try{window.__gsConfetti(3500)}catch(e){}fin("win",15)}else{if((i===4||i===9)&&window.__gsConfetti)try{window.__gsConfetti(1800)}catch(e){}G.i++;G.sel=-1;G.locked=false;G.hid=[];G.help=(i===4||i===9)?'<b>🎯 Cột mốc an toàn!</b> Em đã giữ chắc '+money(PR[i])+'.':"";draw()}}else fin("lose",i)},1700)},1500)}}
+    function fin(kind,c){var sec=Math.round((Date.now()-G.t0)/1000),pz=kind==="win"?PR[14]:kind==="stop"?(c>0?PR[c-1]:0):(c>=10?PR[9]:c>=5?PR[4]:0);
+      var ll=G.used.f+G.used.a+G.used.p,iq=Math.max(70,Math.round(70+80*c/15)-2*ll),lb=label(iq);
+      var r={n:player.n,c:player.c,pz:pz,iq:iq,ok:c,sec:sec,ll:ll,ts:new Date().toISOString()};var a=recs();a.push(r);LSs("gs_tp",a);
+      var rk=rank().filter(function(x){return x.ts===r.ts||(x.n.toLowerCase()===r.n.toLowerCase()&&x.c.toLowerCase()===r.c.toLowerCase())})[0];
+      var msg=kind==="win"?"🎊 Chúc mừng! Em đã trở thành TRIỆU PHÚ IQ, trả lời đúng cả 15 câu!":kind==="stop"?"Em đã dừng cuộc chơi đúng lúc và mang về số tiền thưởng.":"Rất tiếc, em trả lời sai"+(pz?", nhưng vẫn giữ lại tiền ở cột mốc an toàn.":" ở chặng đầu.");
+      var asked=QS.slice(0,Math.min(15,kind==="win"?15:c+(kind==="lose"?1:0)));
+      $("iqRoom").innerHTML='<div class="card tp-wrap"><div class="tp-end"><div class="msg">'+esc(r.n)+' · '+esc(r.c)+'</div><div class="tp-money">'+money(pz)+'</div><div class="tp-title">'+titleOf(pz)+'</div><p>'+msg+'</p>'
+        +'<div class="iq-score" style="color:'+lb[1]+'">IQ vui: '+iq+' · '+lb[0]+'</div><div class="iq-stats"><span>Số câu đúng <b>'+c+'/15</b></span><span>Quyền trợ giúp đã dùng <b>'+ll+'/3</b></span><span>Thời gian <b>'+fmt(sec)+'</b></span><span>Xếp hạng <b>'+(rk?rk.rk+'/'+rank().length:'—')+'</b></span></div></div>'
+        +'<div class="iq-act" style="justify-content:center"><button type="button" class="pgo" id="iqAgain">Chơi lại (câu hỏi mới)</button><button type="button" class="pbtn" id="iqRv">Xem đáp án</button></div><div id="iqRvBox"></div><p class="iq-note">Chỉ số IQ vui chỉ mang tính giải trí, tiền thưởng là tiền ảo. Câu hỏi do AI soạn.</p></div>';
       $("iqAgain").onclick=start;
-      $("iqRv").onclick=function(){$("iqRvBox").innerHTML='<ol class="iq-rv">'+QS.map(function(q,i){var ok=ans[i]===q.k;return '<li class="'+(ok?'ok':'no')+'">'+esc(q.q)+'<br>Đáp án đúng: <b>'+esc(q.o[q.k])+'</b>'+(ok?' ✓':' · Em chọn: '+(ans[i]>=0?esc(q.o[ans[i]]):'(bỏ trống)'))+'</li>'}).join("")+'</ol>'};
+      $("iqRv").onclick=function(){$("iqRvBox").innerHTML='<ol class="iq-rv">'+asked.map(function(q,i){return '<li class="'+(i<c?'ok':'no')+'">'+esc(q.q)+'<br>Đáp án đúng: <b>'+esc(q.o[q.k])+'</b></li>'}).join("")+'</ol>'};
       drawRank(r.ts)}
     intro();drawRank();
   })();
-
 
   /* Dành cho nhà leo núi (phong cách Đường lên đỉnh) */
   (function(){
