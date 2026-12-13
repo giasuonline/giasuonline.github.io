@@ -664,6 +664,7 @@ section:fullscreen,section:-webkit-full-screen{overflow:auto;padding:12px;box-si
 .en-res{font-weight:700;margin:8px 0}
 .en-fb{border-left:4px solid #1b8a6b;padding:6px 12px;margin:8px 0;background:rgba(27,138,107,.1);border-radius:8px;white-space:pre-wrap}
 #enRoom textarea{width:100%;min-height:90px;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:2px solid rgba(127,127,127,.4);background:transparent;color:inherit}
+.en-gob{width:100%;border:2px solid #1b8a6b;background:rgba(27,138,107,.12);color:inherit;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;margin:6px 0;text-align:left}
 .mn-btn{float:right;margin:0 0 6px 10px;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer;border:2px solid var(--brand,#0b6b8a);background:var(--card,#fff);color:var(--brand-ink,#0b6b8a);border-radius:999px;padding:6px 14px;position:relative;z-index:2}
 .mn-btn:hover,.mn-btn:focus-visible{background:var(--brand,#0b6b8a);color:#fff}
 .mn-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#f59e0b,#dc2626);box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s}
@@ -683,7 +684,7 @@ main section>.in>.sub{clear:both}
   
 </div></header>
 <nav class="nav" aria-label="Menu chính"><div class="in">
-  <a class="nv-leo" href="#olympia">🏔️ Leo núi<i>MỚI</i></a><a class="nv-thi" href="#phong-thi-cn">🏆 Phòng thi</a><a href="#mon-hoc">Môn học</a><a href="#cay">Cây kiến thức</a><a href="#de-thi">Tạo đề thi</a><a href="#cuoi-ky">Đề cuối kì</a><a href="#do-vui">🎩 Triệu phú IQ</a><a href="#rung-chuong">🔔 Rung chuông</a><a href="#hoi-thoai">💬 Hội thoại Anh</a><a href="#van-mau">📚 Văn mẫu</a><a href="#nghe-noi-doc">🎧 Nghe–Nói–Đọc</a><a href="#phong-thi">Làm đề mẫu</a><a href="#huong-dan">Hướng dẫn</a></div></nav>
+  <a class="nv-leo" href="#olympia">🏔️ Leo núi<i>MỚI</i></a><a class="nv-thi" href="#phong-thi-cn">🏆 Phòng thi</a><a href="#mon-hoc">Môn học</a><a href="#cay">Cây kiến thức</a><a href="#de-thi">Tạo đề thi</a><a href="#cuoi-ky">Đề cuối kì</a><a href="#do-vui">🎩 Triệu phú IQ</a><a href="#rung-chuong">🔔 Rung chuông</a><a href="#hoi-thoai">💬 Hội thoại Anh</a><a href="#van-mau">📚 Văn mẫu</a><a href="#phong-thi">Làm đề mẫu</a><a href="#huong-dan">Hướng dẫn</a></div></nav>
 
 <div class="hero" id="top"><div class="in grid">
   <aside class="card cats" aria-label="Các môn học">
@@ -2038,9 +2039,13 @@ clearInterval(tmr);clearInterval(tm);
       var used=need.filter(function(n){return n[1]}).length,len=Math.min(1,tw.length/Math.max(8,m.length*0.7));
       var sc=Math.round((4*len+6*used/Math.max(1,need.length))*10)/10;if(sc>8)sc=8;
       return '<div class="en-res">Điểm cơ bản: '+sc+' / 8</div><p>Độ dài: '+tw.length+' từ (bài mẫu '+m.length+' từ). Đã dùng '+used+'/'+need.length+' mục gợi ý: '+need.map(function(n){return (n[1]?"✔ ":"✘ ")+esc(n[0])}).join("; ")+'.</p>'}
-    render();
+    function ensureBtn(){document.querySelectorAll('#tree .item[data-subj="anh"] > details > .kids').forEach(function(k){if(k.querySelector(".en-go"))return;
+      var d=document.createElement("div");d.className="en-go item";d.innerHTML='<button type="button" class="en-gob">🎧 Luyện Nghe – Nói – Đọc hiểu lớp '+esc(gr())+' (6 bài nghe, 6 bài đọc, 8 đề nói)</button>';
+      d.firstChild.onclick=function(){var s=$("nghe-noi-doc");if(s)s.scrollIntoView({behavior:"smooth",block:"start"})};k.insertBefore(d,k.firstChild)})}
+    render();ensureBtn();setTimeout(ensureBtn,600);
     if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){});
-    document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".gsw button"):null;if(b)setTimeout(render,120)});
+    document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".gsw button"):null;if(b)setTimeout(function(){render();ensureBtn()},300)});
+    document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest(".cats button,.sc,#tools"))setTimeout(ensureBtn,200)});
   })();
 
   /* Núm MENU */
