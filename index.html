@@ -723,6 +723,15 @@ html.kt-lock,html.kt-lock body{overflow:hidden}
 #thi-vuot-cap .card{padding:10px 12px}
 #thi-vuot-cap .kt-tabs{margin-bottom:8px}
 #thi-vuot-cap .kt-tabs button{padding:6px 12px}
+
+.kt-chal{border:2px dashed #f59e0b;background:#fff8e1;color:#4a3300;border-radius:14px;padding:10px 12px;margin:10px 0}
+.kt-chal p{margin:6px 0}.kt-chal input[type=text]{font:inherit;padding:6px 10px;border:2px solid #f59e0b;border-radius:10px;min-width:200px;max-width:100%}
+.ch-streak{margin-left:6px}.ch-dots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.ch-dot{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:2px solid #e0b24a;font-weight:800}
+.ch-dot.on{background:#16a34a;border-color:#15803d;color:#fff}.ch-dot.mile{border-color:#dc2626}
+.kt-chres{border:3px solid #f59e0b;background:#fff8e1;color:#4a3300;border-radius:14px;padding:12px;margin-top:12px}
+.ch-cert{margin:10px auto;max-width:520px;text-align:center;border:6px double #b45309;background:#fffdf5;color:#5b3a00;border-radius:12px;padding:16px;line-height:1.6}
+.ch-c1{font-size:1.5rem;font-weight:800;color:#b91c1c}.ch-nm{font-size:1.6rem;font-weight:800;margin:4px 0}.ch-pr{font-weight:800;font-size:1.15rem;margin:6px 0;color:#15803d}.ch-ft{font-size:.85rem}
 #mam-non{display:none}
 html.mam-on main>section{display:none!important}
 html.mam-on main>section#mam-non{display:block!important}
@@ -786,7 +795,7 @@ html{scroll-padding-top:58px!important}
   
 </div></header>
 <nav class="nav" aria-label="Menu chính"><div class="in">
-  <a class="nv-leo" href="#olympia">🏔️ Leo núi<i>MỚI</i></a><a class="nv-thi" href="#phong-thi-cn">🏆 Phòng thi</a><a href="#mon-hoc">Môn học</a><a href="#cay">Cây kiến thức</a><a href="#de-thi">Tạo đề thi</a><a href="#cuoi-ky">Đề cuối kì</a><a href="#do-vui">🎩 Triệu phú IQ</a><a href="#rung-chuong">🔔 Rung chuông</a><a href="#hoi-thoai">💬 Hội thoại Anh</a><a href="#van-mau">📚 Văn mẫu</a><a href="#thi-vuot-cap">🎓 Thi cuối cấp</a><a href="#phong-thi">Làm đề mẫu</a></div></nav>
+  <a class="nv-leo" href="#olympia">🏔️ Leo núi<i>MỚI</i></a><a class="nv-thi" href="#phong-thi-cn">🏆 Phòng thi</a><a href="#mon-hoc">Môn học</a><a href="#cay">Cây kiến thức</a><a href="#de-thi">Tạo đề thi</a><a href="#cuoi-ky">Đề cuối kì</a><a href="#do-vui">🎩 Triệu phú IQ</a><a href="#rung-chuong">🔔 Rung chuông</a><a href="#hoi-thoai">💬 Hội thoại Anh</a><a href="#van-mau">📚 Văn mẫu</a><a href="#thi-vuot-cap">🎓 Thi cuối cấp</a></div></nav>
 
 <div class="hero" id="top"><div class="in grid">
   <aside class="card cats" aria-label="Các môn học">
@@ -2183,6 +2192,43 @@ clearInterval(tmr);clearInterval(tm);
       state.e.parts.forEach(function(p,pi){p.items.forEach(function(it,ii){n++;h+='<button type="button" data-id="q'+pi+'_'+ii+'" title="Đến câu '+n+'">'+n+'</button>'})});nav.innerHTML=h;
       nav.querySelectorAll("button").forEach(function(b){b.onclick=function(){var q=$(b.dataset.id);if(q&&q.scrollIntoView)q.scrollIntoView({behavior:"smooth",block:"center"})}})}
     function markNav(){var nav=$("ktNav");if(!nav)return;nav.querySelectorAll("button").forEach(function(b){var q=$(b.dataset.id);if(!q)return;var ok=!!q.querySelector("input[type=radio]:checked");var t=q.querySelector("input[type=text],textarea");if(t&&t.value.trim())ok=true;b.classList.toggle("done",ok)})}
+
+    /* Thi dau thu thach: chuoi de lien tiep dat tu 9 diem */
+    var PHONE="0945265341",MILE={3:"30.000",5:"50.000",10:"100.000"};
+    var CH=LSg("gs_kt_ch",{on:false,name:"",streak:0,best:0,got:[]});
+    function chSave(){LSs("gs_kt_ch",CH)}
+    function chalBox(){
+      var dots="";for(var i=1;i<=10;i++)dots+='<span class="ch-dot'+(i<=CH.streak?' on':'')+(MILE[i]?' mile':'')+'">'+(MILE[i]?'🎁':i)+'</span>';
+      return '<div class="kt-chal"><label class="ch-tg"><input type="checkbox" id="chOn"'+(CH.on?' checked':'')+'> <b>🏆 Tham gia thi đấu thử thách</b></label>'+
+        (CH.on?'<div class="ch-body"><p>Mỗi đề đạt <b>từ 9 điểm</b> trở lên em được thi tiếp. Đạt liên tiếp <b>3 đề</b>: giấy khen + <b>30.000đ</b> · <b>5 đề</b>: giấy khen + <b>50.000đ</b> · <b>10 đề</b>: giấy khen + <b>100.000đ</b>. Một đề dưới 9 điểm thì chuỗi tính lại từ đầu. Liên hệ <b>'+PHONE+'</b> để nhận thưởng.</p>'+
+        '<p><input id="chName" type="text" maxlength="40" placeholder="Họ và tên thí sinh" value="'+esc(CH.name)+'"> <span class="ch-streak">Chuỗi hiện tại: <b>'+CH.streak+'</b> · Cao nhất: <b>'+CH.best+'</b></span></p><div class="ch-dots">'+dots+'</div><p class="kt-note" id="chMsg">Khi thi đấu, em không được rút lại đề khác. Điểm tự luận do hệ thống chấm tự động; nếu có sai sót hãy liên hệ Zalo '+PHONE+'.</p></div>':'')+'</div>'}
+    function chalBind(){var o=$("chOn");if(o)o.onchange=function(){CH.on=o.checked;chSave();if(cur>=0)render()};var n=$("chName");if(n)n.oninput=function(){CH.name=n.value;chSave()}}
+    function chCode(n,name){var h=0,t=name+"|"+n+"|"+Date.now();for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return "GS-"+n+"-"+h.toString(36).toUpperCase()}
+    function chalRes(tot){var st=state;if(!st||!st.chal||!st.done)return;var box=$("ktChal");
+      if(!box){var r=$("ktRes");if(!r)return;r.insertAdjacentHTML("beforeend",'<div class="kt-chres" id="ktChal"></div>');box=$("ktChal")}
+      if(st.locked)return;
+      if(!st.graded){st.graded=true;box.innerHTML='<b>🏆 Đang chấm tự động các câu tự luận...</b>';gradeAll().then(function(){chalRes(0)});return}
+      tot=st.ob;for(var q in st.tl)tot+=st.tl[q];
+      box.innerHTML='<b>🏆 Thi đấu: điểm hiện tại '+fmt(tot)+' / 10</b> '+(tot>=9?'(đạt điều kiện đi tiếp)':'(cần từ 9 điểm để đi tiếp)')+'<p class="kt-note">Điểm tự luận do hệ thống chấm tự động và không sửa tay được. Nếu thấy chấm sai, liên hệ Zalo '+ZALO+'. Bấm nút dưới đây để chốt; sau khi chốt không sửa được.</p><div class="kt-act"><button type="button" class="p" id="chLock">✅ Chốt kết quả thi đấu</button></div>';
+      $("chLock").onclick=function(){chalLock()}}
+    function chalLock(){var st=state;if(!st||st.locked)return;st.locked=true;var tot=st.ob,k;for(k in st.tl)tot+=st.tl[k];var box=$("ktChal"),ok=tot>=9;
+      if(ok){CH.streak++;if(CH.streak>CH.best)CH.best=CH.streak}else{CH.streak=0}
+      var n=CH.streak,mile=ok&&MILE[n]?n:0,h="";
+      if(!ok){h='<b>Điểm '+fmt(tot)+': chưa đạt 9 điểm.</b> Chuỗi thi đấu tính lại từ đầu. Em ôn lại và thử thách tiếp nhé!'}
+      else if(mile){var code=chCode(n,CH.name),d=new Date(),ds=d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();
+        CH.got.push({n:n,code:code,date:ds});
+        h='<b>🎉 Chúc mừng '+esc(CH.name)+'! Em đã đạt '+n+' đề liên tiếp từ 9 điểm trở lên!</b><div class="ch-cert"><div class="ch-c1">🏅 GIẤY KHEN 🏅</div><div>Khen thí sinh</div><div class="ch-nm">'+esc(CH.name)+'</div><div>đạt <b>'+n+' đề thi cuối cấp liên tiếp</b> từ 9 điểm trở lên</div><div class="ch-pr">Phần thưởng: '+MILE[n]+' đồng</div><div class="ch-ft">Gia sư Online · Ngày '+esc(ds)+' · Mã xác nhận: <b>'+esc(code)+'</b></div></div><p>📞 Liên hệ <b>'+PHONE+'</b> để nhận thưởng (chụp màn hình giấy khen này để gửi kèm).</p>';
+        fire();if(n===10){CH.streak=0;h+='<p class="kt-note">Em đã hoàn thành chặng 10 đề. Chuỗi mới bắt đầu lại từ 0, chúc em tiếp tục thành công!</p>'}}
+      else{h='<b>🌟 Điểm '+fmt(tot)+': đạt!</b> Chuỗi hiện tại: <b>'+n+'</b> đề liên tiếp. '+(n<3?'Còn '+(3-n)+' đề nữa tới mốc 3 đề (30.000đ).':n<5?'Còn '+(5-n)+' đề nữa tới mốc 5 đề (50.000đ).':'Còn '+(10-n)+' đề nữa tới mốc 10 đề (100.000đ).')}
+      if(ok&&!(mile===10)){h+='<div class="kt-act"><button type="button" class="p" id="chNext">▶ Thi tiếp đề kế tiếp</button></div>'}
+      chSave();box.innerHTML=h;var nb=$("chNext");if(nb)nb.onclick=function(){stopTimer();var S=st.S,l=ex(S);cur=pick(l.length,cur);render();start(l[cur],S)};
+      if(!ok){var a=document.createElement("div");a.className="kt-act";a.innerHTML='<button type="button" id="chAgain">🔁 Thi đấu lại từ đầu</button>';box.appendChild(a);$("chAgain").onclick=function(){stopTimer();exitFs();cur=pick(ex(st.S).length,cur);render()}}
+      box.scrollIntoView&&box.scrollIntoView({behavior:"smooth",block:"center"})}
+    function fire(){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:99999;pointer-events:none";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);var x=c.getContext("2d"),P=[],t0=Date.now(),last=0,cols=["#ff4d6d","#ffd166","#06d6a0","#4cc9f0","#c77dff","#ffffff"];
+      function burst(){var cx=c.width*(.15+Math.random()*.7),cy=c.height*(.12+Math.random()*.4),col=cols[Math.floor(Math.random()*cols.length)];for(var i=0;i<70;i++){var a=Math.PI*2*i/70,v=2+Math.random()*4;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}}
+      (function f(){var t=Date.now()-t0;x.clearRect(0,0,c.width,c.height);if(t-last>350&&t<4200){burst();last=t}
+        P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.99;p.l-=.012;if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}});P=P.filter(function(p){return p.l>0});
+        if(t<5600||P.length)requestAnimationFrame(f);else c.remove()})()}catch(e){}}
     function stopTimer(){if(timer){clearInterval(timer);timer=null}}
     function ex(S){var a=S.exams.filter(function(e){return (e.hk||2)===term});return a.length?a:S.exams}
     function pick(n,avoid){if(n<=1)return 0;var r;do{r=Math.floor(Math.random()*n)}while(r===avoid);return r}
@@ -2193,8 +2239,8 @@ clearInterval(tmr);clearInterval(tm);
       $("ktRoom").querySelectorAll(".kt-tabs:not(.kt-term) button").forEach(function(b){b.onclick=function(){stopTimer();var k=b.dataset.s;cur=pick(ex(G[k]).length,k===sub?cur:-1);sub=k;render()}});
       if(sub&&cur>=0)intro(ex(S)[cur],S)}
     function intro(e,S){var n=0,pts=0;e.parts.forEach(function(p){p.items.forEach(function(i){n++;pts+=i.pts})});
-      $("ktBox").innerHTML='<div class="kt-box"><h3>'+esc(S.name)+' · đề rút ngẫu nhiên ('+esc(e.title)+')</h3><p>Thời gian làm bài: <b>'+S.mins+' phút</b> · '+n+' câu · '+fmt(pts)+' điểm. '+esc(S.fmt)+'.</p>'+(S.note?'<p class="kt-note">'+esc(S.note)+'</p>':'')+'<p class="kt-note">Đáp án chỉ hiện sau khi em nộp bài. Phần trắc nghiệm và điền đáp án được tự chấm. Phần tự luận: em làm vào ô trả lời (hoặc ra giấy), sau khi nộp bài đối chiếu đáp án, tự cho điểm theo thang điểm hoặc nhờ AI chấm (khi mở trong Claude).</p><div class="kt-act"><button type="button" class="p" id="ktStart">▶ Bắt đầu làm bài</button><button type="button" id="ktRe">🎲 Rút đề khác</button></div></div>';
-      $("ktStart").onclick=function(){start(e,S)};$("ktRe").onclick=function(){cur=pick(ex(S).length,cur);render()}}
+      $("ktBox").innerHTML='<div class="kt-box"><h3>'+esc(S.name)+' · đề rút ngẫu nhiên ('+esc(e.title)+')</h3><p>Thời gian làm bài: <b>'+S.mins+' phút</b> · '+n+' câu · '+fmt(pts)+' điểm. '+esc(S.fmt)+'.</p>'+(S.note?'<p class="kt-note">'+esc(S.note)+'</p>':'')+'<p class="kt-note">Đáp án chỉ hiện sau khi em nộp bài. Phần trắc nghiệm và điền đáp án được tự chấm. Phần tự luận: em làm vào ô trả lời (hoặc ra giấy), sau khi nộp bài đối chiếu đáp án, bấm “Chấm tự động” (AI khi mở trong Claude, hoặc chấm theo thang điểm bằng từ khóa) hoặc tự cho điểm. Nếu có sai sót, liên hệ Zalo 0945265341 để được giải quyết.</p>'+chalBox()+'<div class="kt-act"><button type="button" class="p" id="ktStart">▶ Bắt đầu làm bài</button>'+(CH.on?'':'<button type="button" id="ktRe">🎲 Rút đề khác</button>')+'</div></div>';
+      $("ktStart").onclick=function(){if(CH.on&&!CH.name.trim()){var m=$("chMsg");if(m)m.textContent="Em hãy nhập họ tên để tham gia thi đấu.";var i=$("chName");if(i)i.focus();return}start(e,S)};var rb=$("ktRe");if(rb)rb.onclick=function(){cur=pick(ex(S).length,cur);render()};chalBind()}
     function offs(e){var o=[],n=0;e.parts.forEach(function(p){o.push(n);n+=p.items.length});return o}
     function partHtml(pi){var e=state.e,p=e.parts[pi],qn=offs(e)[pi],rid=gr()+sub,pm=state.staged?(state.S.pm||[])[pi]:(PARTMIN[rid]||[])[pi];
       var h='<div class="kt-part" id="ktPart'+pi+'">'+esc(p.name)+(pm?' ('+pm+' phút)':'')+'</div>';
@@ -2206,7 +2252,7 @@ clearInterval(tmr);clearInterval(tm);
     function runPhase(sec,label,onEnd){left=sec;stopTimer();$("ktP").textContent=label||"";
       function tick(){var m=Math.floor(left/60),s=left%60;$("ktT").textContent=("0"+m).slice(-2)+":"+("0"+s).slice(-2);$("ktBar").classList.toggle("warn",left<300&&label.indexOf("nghỉ")<0);if(left<=0){stopTimer();onEnd()}left--}
       tick();timer=setInterval(tick,1000)}
-    function start(e,S){state={e:e,S:S,done:false,tl:{},ob:0,stage:0,staged:!!S.staged&&e.parts.length>1};
+    function start(e,S){state={e:e,S:S,chal:CH.on,locked:false,done:false,tl:{},ob:0,stage:0,staged:!!S.staged&&e.parts.length>1};
       var h='<div class="kt-box"><h3>'+esc(S.name)+" · "+esc(e.title)+'</h3><div class="kt-bar" id="ktBar"><span>⏱ <span id="ktT"></span></span><span id="ktP"></span><button type="button" class="kt-exit" id="ktExit">⤢ Thoát toàn màn hình</button></div><div class="kt-nav" id="ktNav" aria-label="Chuyển nhanh đến câu"></div>';
       if(e.text)h+='<div class="kt-txt">'+e.text.split(/\n+/).map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+'</div>';
       h+='<div id="ktParts"></div><div class="kt-act" id="ktActs"></div><div id="ktRes"></div></div>';
@@ -2232,7 +2278,7 @@ clearInterval(tmr);clearInterval(tm);
         else if(it.t==="fill"){var inp=box.querySelector("input[type=text]"),ans=it.k.split("|").map(norm),ok=ans.indexOf(norm(inp.value))>=0;inp.disabled=true;if(ok)ob+=it.pts;
           ex.innerHTML='<div class="kt-sol">'+(ok?"✔ Đúng. ":"✘ Chưa đúng. ")+'Đáp án: '+esc(it.k.split("|")[0])+'</div>'}
         else{var ta=box.querySelector("textarea");ta.readOnly=true;state.tl[id]=0;
-          ex.innerHTML='<div class="kt-sol"><b>Đáp án và thang điểm:</b>\n'+esc(it.sol)+'</div><div class="kt-sc"><label>Điểm em tự chấm (0 đến '+fmt(it.pts)+'): <input type="number" min="0" max="'+it.pts+'" step="0.25" value="0" data-id="'+id+'"></label><button type="button" data-ai="'+id+'">🤖 Nhờ AI chấm</button><span class="kt-note" data-msg="'+id+'"></span></div>';
+          ex.innerHTML='<div class="kt-sol"><b>Đáp án và thang điểm:</b>\n'+esc(it.sol)+'</div><div class="kt-sc"><label>Điểm em tự chấm (0 đến '+fmt(it.pts)+'): <input type="number" min="0" max="'+it.pts+'" step="0.25" value="0" data-id="'+id+'"></label><button type="button" data-ai="'+id+'">🤖 Chấm tự động</button><span class="kt-note" data-msg="'+id+'"></span></div>';
           var inpn=ex.querySelector("input[type=number]");inpn.oninput=function(){var v=parseFloat(String(inpn.value).replace(",","."));if(isNaN(v)||v<0)v=0;if(v>it.pts)v=it.pts;state.tl[id]=v;recalc()};
           ex.querySelector("[data-ai]").onclick=function(){ai(it,ta.value,id,inpn)}}});
       state.ob+=ob;if(!$("ktTot"))$("ktRes").innerHTML='<div class="kt-res" id="ktTot"></div><p class="kt-note" id="ktNote"></p>';recalc()}
@@ -2250,7 +2296,7 @@ clearInterval(tmr);clearInterval(tm);
       var el=$("ktPart"+pi);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})}
     function finalSubmit(auto){if(!state||state.done)return;stopTimer();state.e.parts.forEach(function(p,pi){gradePart(pi)});finalMsg(auto)}
     function finalMsg(auto,skipped){state.done=true;stopTimer();$("ktActs").innerHTML="";$("ktP").textContent="Đã kết thúc";
-      $("ktNote").textContent=(auto?"Hết giờ, bài đã được nộp tự động. ":"")+(skipped?"Em đã chọn không thi Phần II nên phần này không có điểm. ":"")+"Với câu tự luận, hãy đối chiếu đáp án rồi nhập điểm tự chấm vào ô dưới mỗi câu, tổng điểm tự cập nhật.";
+      $("ktNote").textContent=(auto?"Hết giờ, bài đã được nộp tự động. ":"")+(skipped?"Em đã chọn không thi Phần II nên phần này không có điểm. ":"")+"Với câu tự luận, bấm “Chấm tự động” dưới mỗi câu (hoặc đối chiếu đáp án và nhập điểm). Nếu điểm chấm có sai sót, liên hệ Zalo 0945265341 để được giải quyết.";
       recalc();offerNext();$("ktRes").scrollIntoView&&$("ktRes").scrollIntoView({behavior:"smooth",block:"center"})}
     function offerNext(){var G=KT[gr()],keys=Object.keys(G),other=keys.filter(function(k){return k!==sub})[0];if(!other)return;var O=G[other];var nx=pick(ex(O).length,-1);var nx=pick(ex(O).length,-1);
       var h='<div class="kt-next"><b>Em có thi tiếp môn '+esc(O.name)+' không?</b> <span class="kt-note">('+O.mins+' phút, '+'đề rút ngẫu nhiên'+')</span><div class="kt-act"><button type="button" class="p" id="ktNext">▶ Thi tiếp môn '+esc(O.name)+'</button><button type="button" id="ktStop">⏹ Không thi tiếp, kết thúc</button></div></div>';
@@ -2259,13 +2305,31 @@ clearInterval(tmr);clearInterval(tm);
       $("ktStop").onclick=function(){exitFs();var n=$("ktRes").querySelector(".kt-next");if(n)n.innerHTML='<b>Em đã kết thúc kì kiểm tra. Chúc em ôn tập tốt!</b> <span class="kt-note">Em vẫn có thể chọn một đề khác ở phía trên.</span>'}}
     function recalc(){var st=state,ob=st.ob,tl=0;Object.keys(st.tl).forEach(function(k){tl+=st.tl[k]});var tot=ob+tl;
       $("ktTot").textContent="Điểm: "+fmt(tot)+" / 10 (trắc nghiệm và điền đáp án: "+fmt(ob)+" · tự luận: "+fmt(tl)+")";
-      var key="gs_kt_"+gr()+"_"+sub+"_k"+term,s=LSg(key,{});if(s[cur]==null||tot>s[cur]){s[cur]=tot;LSs(key,s)}}
-    function ai(it,ans,id,inpn){var msg=document.querySelector('[data-msg="'+id+'"]');if(!ans.trim()){msg.textContent="Em chưa viết bài làm trong ô trả lời.";return}
+      var key="gs_kt_"+gr()+"_"+sub+"_k"+term,s=LSg(key,{});if(s[cur]==null||tot>s[cur]){s[cur]=tot;LSs(key,s)};chalRes(tot)}
+    var ZALO="0945265341";
+    function strip(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
+    var STOP=" cua va la co cac mot nhung duoc trong cho voi nay khi den tu ra vao nen thi se da dang cung nhu ma neu thay boi tai nao nhieu hay rat khong ve len xuong ".split(" ");
+    function localGrade(it,ans){var a=strip(ans),an=a.replace(/\s+/g,"").replace(/\./g,","),words=a.split(/\s+/).filter(Boolean).length;
+      if(a.replace(/\s+/g,"").length<12)return {score:0,comment:"bài làm quá ngắn hoặc để trống."};
+      var lines=String(it.sol||"").split("\n"),tot=0,sum=0,hit=0,rows=0;
+      lines.forEach(function(L){var m=L.match(/\(([0-9]+(?:[,.][0-9]+)?)\s*đ\)/);if(!m)return;var p=parseFloat(m[1].replace(",","."));if(!p)return;rows++;sum+=p;
+        var body=strip(L.replace(/\(([0-9]+(?:[,.][0-9]+)?)\s*đ\)/,"")),toks=[],w=0,got=0;
+        (body.match(/[0-9]+(?:,[0-9]+)?(?:\/[0-9]+)?/g)||[]).forEach(function(t){toks.push([t,2,true])});
+        body.replace(/[^a-z0-9\s]/g," ").split(/\s+/).forEach(function(t){if(t.length>=4&&STOP.indexOf(t)<0&&!/^[0-9]+$/.test(t))toks.push([t,1,false])});
+        if(!toks.length)return;toks.forEach(function(t){w+=t[1];if(t[2]?an.indexOf(t[0])>=0:a.indexOf(t[0])>=0)got+=t[1]});
+        var cov=got/w,f=cov>=.6?1:cov>=.3?.5:0;tot+=p*f;if(f>0)hit++});
+      if(!rows)return {score:Math.min(it.pts,Math.round(it.pts*Math.min(1,words/120)*2*4)/8),comment:"đánh giá theo độ dài bài làm (không có thang điểm chi tiết)."};
+      var sc=sum?tot/sum*it.pts:0;if(words<25)sc=Math.min(sc,it.pts*.3);
+      sc=Math.max(0,Math.min(it.pts,Math.round(sc*4)/4));return {score:sc,comment:"đối chiếu "+hit+"/"+rows+" ý trong thang điểm (chấm theo từ khóa và số liệu)."}}
+    function fin(it,id,inpn,msg,v,how,cm){inpn.value=v;state.tl[id]=v;recalc();msg.textContent=how+" "+fmt(v)+"/"+fmt(it.pts)+(cm?": "+cm:"")+" Nếu chưa chính xác, liên hệ Zalo "+ZALO+" để được xem lại."}
+    function ai(it,ans,id,inpn){var msg=document.querySelector('[data-msg="'+id+'"]');if(!ans.trim()){msg.textContent="Em chưa viết bài làm trong ô trả lời.";return Promise.resolve()}
       msg.textContent="Đang chấm...";
-      getSample().then(function(sm){if(!sm){msg.textContent="AI chỉ dùng được khi mở trang trong Claude. Em hãy tự chấm theo thang điểm.";return}
-        var p="Em là giáo viên chấm bài kiểm tra cho học sinh Việt Nam (lớp "+gr()+"). Chấm theo đúng đáp án và thang điểm, nhẹ tay với lỗi trình bày nhỏ.\nĐỀ: "+it.q+"\nĐÁP ÁN VÀ THANG ĐIỂM:\n"+it.sol+"\nBÀI LÀM CỦA HỌC SINH:\n"+ans+"\nĐiểm tối đa là "+it.pts+". Trả JSON duy nhất: {\"score\":số (bội của 0.25, từ 0 đến "+it.pts+"),\"comment\":\"nhận xét ngắn bằng tiếng Việt: ý đúng, ý thiếu, lỗi cần sửa\"}";
-        return sm.json(p,{modelTier:"default",cache:false}).then(function(r){if(!r||typeof r.score==="undefined"){msg.textContent="AI chưa trả lời được, em tự chấm nhé.";return}
-          var v=Math.max(0,Math.min(it.pts,Math.round(parseFloat(r.score)*4)/4));inpn.value=v;state.tl[id]=v;recalc();msg.textContent="AI chấm "+fmt(v)+"/"+fmt(it.pts)+": "+(r.comment||"")}).catch(function(){msg.textContent="AI chưa phản hồi, em tự chấm nhé."})})}
+      function loc(why){var r=localGrade(it,ans);fin(it,id,inpn,msg,r.score,"Chấm tự động (tham khảo)",r.comment);return r}
+      return getSample().then(function(sm){if(!sm){loc();return}
+        var p="Em là giáo viên chấm bài kiểm tra cho học sinh Việt Nam (lớp "+gr()+"). Chấm nghiêm túc theo đúng đáp án và thang điểm, cho điểm từng ý đúng, nhẹ tay với lỗi trình bày nhỏ.\nĐỀ: "+it.q+"\nĐÁP ÁN VÀ THANG ĐIỂM:\n"+it.sol+"\nBÀI LÀM CỦA HỌC SINH:\n"+ans+"\nĐiểm tối đa là "+it.pts+". Trả JSON duy nhất: {\"score\":số (bội của 0.25, từ 0 đến "+it.pts+"),\"comment\":\"nhận xét ngắn 1-2 câu\"}";
+        return sm.json(p,{modelTier:"default",cache:false}).then(function(r){if(!r||typeof r.score==="undefined"){loc();return}
+          var v=Math.max(0,Math.min(it.pts,Math.round(parseFloat(r.score)*4)/4));fin(it,id,inpn,msg,v,"AI chấm",r.comment||"")}).catch(function(){loc()})})}
+    function gradeAll(){var st=state,jobs=[];st.e.parts.forEach(function(p,pi){p.items.forEach(function(it,ii){if(it.t!=="tl")return;var id="q"+pi+"_"+ii,box=$(id);if(!box)return;var ta=box.querySelector("textarea"),inpn=box.querySelector("input[type=number]");if(!ta||!inpn)return;jobs.push(ai(it,ta.value,id,inpn).then(function(){inpn.readOnly=true;inpn.title="Điểm do hệ thống chấm"}))})});return Promise.all(jobs)}
     applyGrade();
     document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest(".gsw button,.gs-bar button"))setTimeout(applyGrade,350)});
     setTimeout(applyGrade,800);
