@@ -1390,7 +1390,7 @@ clearInterval(tmr);clearInterval(tm);
     function diaNew(r){var prev=0;recs().forEach(function(x){if(x.ts!==r.ts&&x.e===r.e&&dKey(x)===dKey(r))prev=Math.max(prev,tier(x))});return Math.max(0,tier(r)-prev)}
     function ranked(eid){
       var best={};
-      recs().filter(function(r){return r.e===eid}).forEach(function(r){var k=norm(r.n)+"|"+norm(r.c);var b=best[k];
+      var seen={};recs().filter(function(r){return r.e===eid}).concat(window.GS_SYNC?GS_SYNC.remote(eid):[]).filter(function(r){var k=r.ts+"|"+r.n;if(seen[k])return false;seen[k]=1;return true}).forEach(function(r){var k=norm(r.n)+"|"+norm(r.c);var b=best[k];
         if(!b||r.s>b.s||(r.s===b.s&&r.sec<b.sec))best[k]=r});
       var a=Object.keys(best).map(function(k){return best[k]});
       a.sort(function(x,y){return y.s-x.s||x.sec-y.sec||(x.ts<y.ts?-1:1)});
@@ -1444,7 +1444,8 @@ clearInterval(tmr);clearInterval(tm);
       drawRank();
     }
     function drawRank(meId){
-      var id=$("prRankSel").value,a=id?ranked(id):[],pod="";
+      var id=$("prRankSel").value;if(window.GS_SYNC&&GS_SYNC.on()&&id&&!drawRank._p){drawRank._p=1;GS_SYNC.pull(id,function(){drawRank._p=0;drawRank(meId)});setTimeout(function(){drawRank._p=0},4000)}
+      var a=id?ranked(id):[],pod="";
       if(a.length){
         var top=a.filter(function(r){return r.rk<=3}).slice(0,3);
         var order=top.length>=3?[top[1],top[0],top[2]]:top.length===2?[top[1],top[0]]:[top[0]];
@@ -1569,7 +1570,7 @@ clearInterval(tmr);clearInterval(tm);
         e.key.forEach(function(k,i){var c=same(ans[i],k);if(c){ok++;sc+=P0[i]}det.push(c)});
         var tot=P0.reduce(function(a,b){return a+b},0);
         var r={e:e.id,t:e.title,n:name,c:cls,s:r2(sc),m:r2(tot),ok:ok,q:e.key.length,sec:sec,ts:new Date().toISOString()};r.h=hs(r);
-        var a=recs();a.push(r);saveRecs(a);
+        var a=recs();a.push(r);saveRecs(a);window.GS_SYNC&&GS_SYNC.push(r);
         exitFS();
         showResult(e,r,det,P0,why);
       }
@@ -1744,7 +1745,7 @@ clearInterval(tmr);clearInterval(tm);
       $("prForm").reset();pendImgs=[];drawList();
     });
     window.__PRO_KT={
-      save:function(o){var r={e:o.e,t:o.t,n:o.n,c:o.c,s:r2(o.s),m:r2(o.m),ok:o.ok,q:o.q,sec:o.sec,ts:new Date().toISOString()};r.h=hs(r);var a=recs();a.push(r);saveRecs(a);return r},
+      save:function(o){var r={e:o.e,t:o.t,n:o.n,c:o.c,s:r2(o.s),m:r2(o.m),ok:o.ok,q:o.q,sec:o.sec,ts:new Date().toISOString()};r.h=hs(r);var a=recs();a.push(r);saveRecs(a);window.GS_SYNC&&GS_SYNC.push(r);return r},
       html:function(r){return dBox(r)+rwBox(r)+giftBox(r)},
       fx:function(r){rwFx(r)},
       rank:function(r){var rk=ranked(r.e),me=rk.filter(function(x){return norm(x.n)===norm(r.n)&&norm(x.c)===norm(r.c)})[0];return me?me.rk+"/"+rk.length:"—"},
@@ -2270,6 +2271,42 @@ clearInterval(tmr);clearInterval(tm);
     draw();
   })();
 
+/* ===== GS_SYNC: xếp hạng chung (Supabase) + báo lỗi câu hỏi + nhãn thẩm định ===== */
+(function(){
+  window.GS_BACKEND=window.GS_BACKEND||{url:"https://qwrfudxtvjvfxmnmlupl.supabase.co/rest/v1/",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF3cmZ1ZHh0dmp2Znhtbm1sdXBsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjcwMTEsImV4cCI6MjExMzM0MzAxMX0.oN6R-UNiDvJ3DyklAlsk8_lqVHk4clZRDk_16VgDqek
+"}; /* điền url + anon key Supabase để bật bảng xếp hạng chung */
+  window.__REVIEWED=window.__REVIEWED||{}
+;
+  var B=window.GS_BACKEND,cache={};
+  function on(){return !!(B.url&&B.key)}
+  function H(){return {apikey:B.key,Authorization:"Bearer "+B.key,"Content-Type":"application/json"}}
+  function ok(r){if(!r.ok)throw new Error(r.status);return r}
+  window.GS_SYNC={
+    on:on,
+    remote:function(eid){return cache[eid]||[]},
+    push:function(r){if(!on())return;try{var o={};["e","t","n","c","s","m","ok","q","sec","ts","h"].forEach(function(k){o[k]=r[k]});
+      fetch(B.url+"/rest/v1/scores",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},H()),body:JSON.stringify(o)}).then(ok).catch(function(){})}catch(e){}},
+    pull:function(eid,cb){if(!on()||!eid){return}
+      fetch(B.url+"/rest/v1/scores?e=eq."+encodeURIComponent(eid)+"&order=s.desc,sec.asc&limit=300",{headers:H()}).then(ok).then(function(r){return r.json()}).then(function(a){cache[eid]=a;cb&&cb()}).catch(function(){})},
+    report:function(o){var body=Object.assign({ua:(navigator.userAgent||"").slice(0,120),page:location.href.slice(0,200)},o);
+      if(!on())return Promise.resolve(false);
+      return fetch(B.url+"/rest/v1/reports",{method:"POST",headers:Object.assign({Prefer:"return=minimal"},H()),body:JSON.stringify(body)}).then(ok).then(function(){return true}).catch(function(){return false})},
+    review:function(key){var r=window.__REVIEWED[key];return r?'<span class="rv ok">✔ Đã thẩm định'+(r.by?" · "+r.by:"")+(r.date?" · "+r.date:"")+'</span>':'<span class="rv no">⚠ Chưa qua giáo viên thẩm định</span>'}
+  };
+  /* ---- nút & hộp báo lỗi ---- */
+  var css=document.createElement("style");css.textContent=".rv{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;margin-left:6px}.rv.ok{background:#dcfce7;color:#166534}.rv.no{background:#fef3c7;color:#92400e}#gsRepB{position:fixed;right:12px;bottom:12px;z-index:9998;border:0;border-radius:99px;padding:9px 14px;background:#334155;color:#fff;font:600 13px system-ui;box-shadow:0 2px 8px #0004;cursor:pointer}#gsRepD{position:fixed;inset:0;z-index:9999;background:#0007;display:none;align-items:center;justify-content:center;padding:12px}#gsRepD.on{display:flex}#gsRepD form{background:#fff;color:#111;border-radius:14px;padding:16px;width:min(460px,100%);max-height:92vh;overflow:auto;font:14px system-ui}#gsRepD input,#gsRepD textarea{width:100%;box-sizing:border-box;margin:4px 0 10px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}#gsRepD .row{display:flex;gap:8px}#gsRepD button{padding:8px 14px;border-radius:8px;border:0;font-weight:600;cursor:pointer}#gsRepD .p{background:#2563eb;color:#fff}#gsRepD .s{background:#e2e8f0}";document.head.appendChild(css);
+  var b=document.createElement("button");b.id="gsRepB";b.type="button";b.textContent="⚑ Báo lỗi câu hỏi";document.body.appendChild(b);
+  var d=document.createElement("div");d.id="gsRepD";d.innerHTML='<form><h3 style="margin:0 0 8px">⚑ Báo lỗi câu hỏi / đáp án</h3><label>Lớp – môn – tên đề<input name="where" placeholder="VD: Lớp 7 – Toán – Đề Kỳ 1 số 3"></label><label>Câu số<input name="qno" placeholder="VD: 12"></label><label>Lỗi gì? (đề sai, đáp án sai, chấm sai…)<textarea name="text" rows="4" required></textarea></label><label>Cách liên hệ lại (không bắt buộc)<input name="contact" placeholder="Zalo/SĐT"></label><div class="row"><button class="p" type="submit">Gửi</button><button class="s" type="button" data-x>Đóng</button></div><p id="gsRepM" style="margin:8px 0 0;font-size:13px"></p></form>';document.body.appendChild(d);
+  function stamp(){try{var t=document.querySelector(".kt-box h3");return t?t.textContent.slice(0,90):""}catch(e){return ""}}
+  b.onclick=function(){d.classList.add("on");d.querySelector("[name=where]").value=stamp();$("gsRepM")&&0;d.querySelector("#gsRepM").textContent=""};
+  d.addEventListener("click",function(e){if(e.target===d||e.target.hasAttribute("data-x"))d.classList.remove("on")});
+  d.querySelector("form").onsubmit=function(e){e.preventDefault();var f=e.target,o={where_:f.where.value,qno:f.qno.value,text:f.text.value,contact:f.contact.value},m=d.querySelector("#gsRepM");
+    var txt="BÁO LỖI Gia sư Online\nĐề: "+o.where_+"\nCâu: "+o.qno+"\nLỗi: "+o.text;
+    m.textContent="Đang gửi…";GS_SYNC.report(o).then(function(okk){
+      if(okk){m.textContent="✅ Đã gửi. Cảm ơn bạn!";f.text.value=""}
+      else{try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(x){}m.innerHTML="Chưa có máy chủ nhận báo lỗi. Nội dung đã được sao chép – vui lòng dán gửi Zalo <b>0945265341</b>."}})};
+  function $(){return null}
+})();
 
   /* Thi vuot cap: kiem tra chung theo de cua So GDDT (lop 5, lop 9) */
   (function(){
@@ -2394,8 +2431,9 @@ clearInterval(tmr);clearInterval(tm);
     function runPhase(sec,label,onEnd){left=sec;stopTimer();$("ktP").textContent=label||"";
       function tick(){var m=Math.floor(left/60),s=left%60;$("ktT").textContent=("0"+m).slice(-2)+":"+("0"+s).slice(-2);$("ktBar").classList.toggle("warn",left<300&&label.indexOf("nghỉ")<0);if(left<=0){stopTimer();onEnd()}left--}
       tick();timer=setInterval(tick,1000)}
+    function rvKey(S,e){return gr()+"|"+S.name+"|k"+e.hk+"|"+e.title}
     function start(e,S){state={e:e,S:S,room:room?{n:room.n,c:room.c,t0:Date.now()}:null,chal:CH.on&&!room,locked:false,done:false,tl:{},ob:0,stage:0,staged:!!S.staged&&e.parts.length>1};
-      var h='<div class="kt-box"><h3>'+esc(S.name)+" · "+esc(e.title)+'</h3><div class="kt-bar" id="ktBar"><span>⏱ <span id="ktT"></span></span><span id="ktP"></span><button type="button" class="kt-exit" id="ktExit">⤢ Thoát toàn màn hình</button></div><div class="kt-nav" id="ktNav" aria-label="Chuyển nhanh đến câu"></div>';
+      var h='<div class="kt-box"><h3>'+esc(S.name)+" · "+esc(e.title)+'</h3><div>'+(window.GS_SYNC?GS_SYNC.review(rvKey(S,e)):'')+'</div><div class="kt-bar" id="ktBar"><span>⏱ <span id="ktT"></span></span><span id="ktP"></span><button type="button" class="kt-exit" id="ktExit">⤢ Thoát toàn màn hình</button></div><div class="kt-nav" id="ktNav" aria-label="Chuyển nhanh đến câu"></div>';
       if(e.text)h+='<div class="kt-txt">'+e.text.split(/\n+/).map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+'</div>';
       h+='<div id="ktParts"></div><div class="kt-act" id="ktActs"></div><div id="ktRes"></div></div>';
       $("ktBox").innerHTML=h;
