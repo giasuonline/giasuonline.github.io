@@ -3030,7 +3030,7 @@ function mk(body,id,AK){AK=AK||{mc:{},fill:{}};
    q.box.appendChild(f);q.f=f;upd()}
   else{q.btns.forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")}}
  var done={};
- els.forEach(function(e){if(done[0]&&0)return;if(!e.isConnected)return;var t=T(e);
+ els.forEach(function(e){if(done[0]&&0)return;if(!body.contains(e))return;var t=T(e);
   var mq=/^(\d+)\s*[.)]\s*A[.)]\s*\S/.exec(t);
   if(mq&&/\sB[.)]\s*\S/.test(t)){var cut=t.search(/(?:^|\s)A[.)]\s*\S/);var rest=t.slice(t.indexOf("A.")>-1?t.search(/\sA[.)]\s*\S/)+1:cut);var opts=parseOpts(rest);if(opts.length>=2)build(+mq[1],mq[1]+".",opts,e,[e]);return}
   if(isOpt(e)){var grp=[e],nx=e.nextElementSibling;while(isOpt(nx)){grp.push(nx);nx=nx.nextElementSibling}
