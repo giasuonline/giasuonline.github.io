@@ -3146,4 +3146,252 @@ function open(id){var d=DATA[id];if(!d)return;var ex=EX[id]||{c:{},y:[]};
  ov.appendChild(modes);ov.appendChild(tabs);ov.appendChild(body);document.body.appendChild(ov);document.body.style.overflow="hidden";render()}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".tk-btn"):null;if(b){e.preventDefault();e.stopPropagation();open(b.dataset.tk)}},true);
 setInterval(inject,700);inject();
-})();</script></body></html>
+})();</script><script>(function(){
+if(window.__gsEe2)return;window.__gsEe2=1;
+var $=function(i){return document.getElementById(i)};
+function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function reEsc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function norm(s){return String(s).toLowerCase().replace(/[\u2019]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim()}
+function speak(t,r){try{if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r||.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function gradeNow(){try{return +(typeof grade!=="undefined"?grade:7)}catch(e){return 7}}
+function band(){var g=gradeNow();return g<=5?"A":g<=7?"B":"C"}
+function D(){return (window.__EE||{})[band()]||{}}
+
+/* ---------- tiến độ ---------- */
+var KEY="gsEe2";
+var DEF=function(){return {xp:0,streak:0,last:"",done:{},badges:[],spk:0,spd:{},roles:0,rs:{},games:0,race:0,words:0}};
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");var d=DEF();for(var k in o)d[k]=o[k];return d}catch(e){return DEF()}}
+var P=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function ymd(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function touchStreak(){var t=ymd(new Date());if(P.last===t)return;var y=new Date();y.setDate(y.getDate()-1);P.streak=(P.last===ymd(y))?P.streak+1:1;P.last=t}
+var BADGES=[["start","\ud83c\udf31","Kh\u1edfi \u0111\u1ed9ng",function(p){return p.xp>=10}],
+["m1","\ud83d\udcda","Nhi\u1ec7m v\u1ee5 \u0111\u1ea7u ti\u00ean",function(p){return Object.keys(p.done).length>=1}],
+["st3","\ud83d\udd25","3 ng\u00e0y li\u00ean ti\u1ebfp",function(p){return p.streak>=3}],
+["spk","\ud83c\udfa4","N\u00f3i chu\u1ea9n 5 c\u00e2u",function(p){return p.spk>=5}],
+["role","\ud83c\udfad","Di\u1ec5n vi\u00ean 3 vai",function(p){return p.roles>=3}],
+["game","\ud83c\udfae","Game th\u1ee7",function(p){return p.games>=3}],
+["m5","\ud83d\ude80","5 nhi\u1ec7m v\u1ee5",function(p){return Object.keys(p.done).length>=5}],
+["xp500","\ud83c\udfc6","500 XP",function(p){return p.xp>=500}]];
+function toast(m){var t=document.createElement("div");t.className="e2-toast";t.innerHTML=m;document.body.appendChild(t);setTimeout(function(){t.classList.add("on")},20);setTimeout(function(){t.classList.remove("on");setTimeout(function(){t.remove()},400)},2600)}
+function addXP(n,why){if(n<=0)return;touchStreak();P.xp+=n;var newB=[];BADGES.forEach(function(b){if(P.badges.indexOf(b[0])<0&&b[3](P)){P.badges.push(b[0]);newB.push(b)}});save();toast("+"+n+" XP "+(why?"\u00b7 "+esc(why):""));newB.forEach(function(b){setTimeout(function(){toast(b[1]+" Huy hi\u1ec7u m\u1edbi: <b>"+b[2]+"</b>")},900)});drawHdr()}
+function checkBadges(){var nb=[];BADGES.forEach(function(b){if(P.badges.indexOf(b[0])<0&&b[3](P)){P.badges.push(b[0]);nb.push(b)}});if(nb.length){save();nb.forEach(function(b){toast(b[1]+" Huy hi\u1ec7u m\u1edbi: <b>"+b[2]+"</b>")});drawHdr()}}
+var TITLES=["Beginner","Explorer","Speaker","Storyteller","Master"];
+function lvl(){return Math.floor(P.xp/100)+1}
+
+/* ---------- CSS ---------- */
+var css=".e2{margin:14px 0 18px;font-family:inherit}.e2 *{box-sizing:border-box}"+
+".e2-hdr{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}"+
+".e2-lv{font-weight:800;font-size:1.05rem}.e2-lv small{display:block;font-weight:600;opacity:.85;font-size:.78rem}"+
+".e2-xp{flex:1;min-width:160px}.e2-bar{height:10px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}.e2-bar i{display:block;height:100%;background:#fde047;border-radius:99px;transition:width .5s}"+
+".e2-xp small{display:block;margin-top:3px;font-size:.78rem;opacity:.9}.e2-st{font-weight:800;background:rgba(255,255,255,.18);border-radius:12px;padding:6px 10px;white-space:nowrap}"+
+".e2-bd{display:flex;gap:4px;flex-wrap:wrap}.e2-bd span{font-size:1.25rem;filter:grayscale(1);opacity:.45}.e2-bd span.on{filter:none;opacity:1}"+
+".e2-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.e2-nav button{font:inherit;font-weight:700;border:2px solid #c7d2fe;background:#fff;color:#3730a3;border-radius:999px;padding:8px 14px;cursor:pointer}.e2-nav button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}"+
+".e2-body{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;color:#0f172a}"+
+".e2-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}"+
+".e2-node{border:2px solid #c7d2fe;border-radius:16px;padding:12px;background:#eef2ff;cursor:pointer;text-align:center;font:inherit;color:#1e1b4b;transition:transform .15s}.e2-node:hover:not(:disabled){transform:translateY(-2px)}.e2-node b{display:block;margin-bottom:4px}.e2-node small{display:block;color:#475569}.e2-node:disabled{opacity:.5;cursor:not-allowed;background:#f1f5f9;border-color:#e2e8f0}.e2-node.done{background:#ecfdf5;border-color:#6ee7b7}.e2-stars{font-size:1.1rem;letter-spacing:2px}"+
+".e2-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.e2-top .bk{font:inherit;font-weight:700;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}"+
+".e2-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.e2-pills span{padding:4px 10px;border-radius:99px;background:#f1f5f9;font-size:.82rem;font-weight:700;color:#64748b}.e2-pills span.on{background:#4f46e5;color:#fff}.e2-pills span.ok{background:#d1fae5;color:#065f46}"+
+".e2-q{font-size:1.1rem;font-weight:700;margin:6px 0 12px}.e2-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}"+
+".e2-opt{font:inherit;text-align:left;border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;color:#0f172a}.e2-opt:hover:not(:disabled){border-color:#818cf8}.e2-opt.ok{background:#dcfce7;border-color:#16a34a}.e2-opt.bad{background:#fee2e2;border-color:#dc2626}"+
+".e2-fc{border:2px dashed #a5b4fc;border-radius:18px;padding:26px 14px;text-align:center;cursor:pointer;background:#eef2ff;min-height:170px}.e2-fc .w{font-size:1.8rem;font-weight:800;color:#3730a3}.e2-fc .p{color:#64748b}.e2-fc .m{font-size:1.2rem;margin-top:8px;font-weight:700}.e2-fc .x{margin-top:8px;color:#334155}"+
+".e2-act{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}.e2-btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:#4f46e5;color:#fff}.e2-btn.g{background:#059669}.e2-btn.o{background:#fff;color:#3730a3;border:2px solid #c7d2fe}.e2-btn:disabled{opacity:.5;cursor:default}"+
+".e2-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.e2-two button{font:inherit;border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px;cursor:pointer;color:#0f172a}.e2-two button.sel{border-color:#4f46e5;background:#eef2ff}.e2-two button.ok{background:#dcfce7;border-color:#16a34a;cursor:default}.e2-two button.bad{animation:e2sh .3s}"+
+"@keyframes e2sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes e2pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}"+
+".e2-chips{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:8px;border:2px dashed #cbd5e1;border-radius:12px;margin:8px 0}.e2-chip{font:inherit;font-weight:700;border:2px solid #a5b4fc;background:#eef2ff;border-radius:10px;padding:6px 12px;cursor:pointer;color:#1e1b4b}"+
+".e2-in{font:inherit;border:2px solid #c7d2fe;border-radius:10px;padding:8px 12px;width:100%;max-width:360px}"+
+".e2-fb{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:600}.e2-fb.ok{background:#dcfce7;color:#166534}.e2-fb.bad{background:#fee2e2;color:#991b1b}"+
+".e2-res{text-align:center;padding:10px;animation:e2pop .5s}.e2-res .big{font-size:2.4rem;letter-spacing:6px}.e2-res h3{margin:6px 0}"+
+".e2-spk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin:8px 0}.e2-spk .t{flex:1;min-width:200px}.e2-spk .en{font-weight:800;font-size:1.05rem}.e2-spk .vi{color:#64748b;font-size:.9rem}.e2-spk button{font:inherit;font-size:1.1rem;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer}.e2-spk button.rec{background:#fee2e2;border-color:#dc2626;animation:e2pop 1s infinite alternate}"+
+".e2-w{display:inline-block;margin:1px 3px;padding:1px 6px;border-radius:6px;font-weight:700}.e2-w.g{background:#dcfce7;color:#166534}.e2-w.r{background:#fee2e2;color:#991b1b}"+
+".e2-chat{display:flex;flex-direction:column;gap:10px;margin:8px 0}.e2-b{max-width:85%;padding:10px 14px;border-radius:16px;line-height:1.4;animation:e2pop .3s}.e2-b.n{background:#eef2ff;align-self:flex-start;border-bottom-left-radius:4px}.e2-b.u{background:#4f46e5;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}.e2-b small{display:block;opacity:.7}"+
+".e2-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.e2-mem button{font:inherit;font-weight:800;min-height:64px;border:2px solid #a5b4fc;border-radius:12px;background:#4f46e5;color:#fff;cursor:pointer;font-size:.95rem;padding:4px}.e2-mem button.f{background:#fff;color:#1e1b4b}.e2-mem button.m{background:#dcfce7;color:#166534;border-color:#16a34a}"+
+".e2-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1e1b4b;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.3s;z-index:99999;pointer-events:none;max-width:90vw}.e2-toast.on{opacity:1;transform:translate(-50%,0)}"+
+"#english-everyday.ee2on #eeTabs,#english-everyday.ee2on .ee-p{display:none!important}.e2-note{font-size:.82rem;color:#64748b;margin-top:10px}"+
+"@media(max-width:560px){.e2-two{grid-template-columns:1fr}.e2-mem{grid-template-columns:repeat(3,1fr)}}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+/* ---------- khung ---------- */
+var mode="map",root=null,bodyEl=null,lastBand=null;
+var MODES=[["map","\ud83d\uddfa\ufe0f L\u1ed9 tr\u00ecnh"],["game","\ud83c\udfae Tr\u00f2 ch\u01a1i"],["speak","\ud83c\udfa4 Luy\u1ec7n n\u00f3i"],["role","\ud83c\udfad Nh\u1eadp vai"],["classic","\ud83d\udcd6 H\u1ecdc theo tab"]];
+function build(){var sec=$("english-everyday");if(!sec||$("ee2"))return;var anchor=$("eeTabs");if(!anchor)return;
+ root=document.createElement("div");root.id="ee2";root.className="e2";root.innerHTML='<div class="e2-hdr" id="e2h"></div><div class="e2-nav" id="e2n"></div><div class="e2-body" id="e2b"></div>';
+ anchor.parentNode.insertBefore(root,anchor);bodyEl=$("e2b");drawHdr();drawNav();setMode(mode)}
+function drawHdr(){var h=$("e2h");if(!h)return;var x=P.xp%100;
+ h.innerHTML='<div class="e2-lv">C\u1ea5p '+lvl()+' \u00b7 '+TITLES[Math.min(4,Math.floor((lvl()-1)/2))]+'<small>English Everyday \u00b7 l\u1edbp '+gradeNow()+'</small></div><div class="e2-xp"><div class="e2-bar"><i style="width:'+x+'%"></i></div><small>'+P.xp+' XP \u00b7 c\u00f2n '+(100-x)+' XP l\u00ean c\u1ea5p</small></div><div class="e2-st">\ud83d\udd25 '+P.streak+' ng\u00e0y</div><div class="e2-bd">'+BADGES.map(function(b){return '<span class="'+(P.badges.indexOf(b[0])>=0?"on":"")+'" title="'+esc(b[2])+'">'+b[1]+'</span>'}).join("")+'</div>'}
+function drawNav(){$("e2n").innerHTML=MODES.map(function(m){return '<button type="button" data-m="'+m[0]+'" class="'+(m[0]===mode?"on":"")+'">'+m[1]+'</button>'}).join("")}
+function setMode(m){mode=m;var sec=$("english-everyday");if(sec)sec.classList.toggle("ee2on",m!=="classic");drawNav();bodyEl.style.display=m==="classic"?"none":"";
+ if(m==="map")viewMap();else if(m==="game")viewGame();else if(m==="speak")viewSpeak();else if(m==="role")viewRole()}
+
+/* ---------- lộ trình ---------- */
+function missions(){var v=D().vocab||[],b=band(),L=v.map(function(x,i){return {id:b+"v"+i,t:x.t,words:x.words}});
+ var all=[];v.forEach(function(x){all=all.concat(x.words)});if(all.length)L.push({id:b+"boss",t:"\ud83c\udfc6 Th\u1eed th\u00e1ch t\u1ed5ng h\u1ee3p",words:shuf(all).slice(0,16),boss:1});return L}
+function stars(n){return "\u2605".repeat(n)+"\u2606".repeat(3-n)}
+function viewMap(){var L=missions();if(!L.length){bodyEl.innerHTML="<p>Ch\u01b0a c\u00f3 n\u1ed9i dung cho l\u1edbp n\u00e0y.</p>";return}
+ var h='<p style="margin:0 0 12px"><b>Ho\u00e0n th\u00e0nh t\u1eebng nhi\u1ec7m v\u1ee5 theo th\u1ee9 t\u1ef1</b>: h\u1ecdc th\u1ebb \u2192 gh\u00e9p t\u1eeb \u2192 nghe \u2192 s\u1eafp x\u1ebfp c\u00e2u \u2192 \u0111i\u1ec1n t\u1eeb. \u0110\u01b0\u1ee3c 1\u20133 sao, nh\u1eadn XP v\u00e0 m\u1edf kh\u00f3a nhi\u1ec7m v\u1ee5 ti\u1ebfp theo.</p><div class="e2-map">';
+ L.forEach(function(m,i){var s=P.done[m.id]||0,lock=i>0&&!P.done[L[i-1].id];h+='<button type="button" class="e2-node'+(s?" done":"")+'" data-mi="'+i+'" '+(lock?"disabled":"")+'><b>'+(lock?"\ud83d\udd12 ":"")+esc(m.t)+'</b><small>'+m.words.length+' t\u1eeb</small><span class="e2-stars">'+stars(s)+'</span></button>'});
+ bodyEl.innerHTML=h+'</div>'}
+var run=null;
+var STEPS=[["H\u1ecdc th\u1ebb",stepLearn],["Gh\u00e9p t\u1eeb",stepMatch],["Nghe",stepListen],["S\u1eafp x\u1ebfp c\u00e2u",stepOrder],["\u0110i\u1ec1n t\u1eeb",stepFill]];
+function startMission(i){var L=missions(),m=L[i];if(!m)return;run={i:i,m:m,step:0,c:0,t:0};runStep()}
+function pills(){return '<div class="e2-pills">'+STEPS.map(function(s,k){return '<span class="'+(k<run.step?"ok":k===run.step?"on":"")+'">'+(k+1)+'. '+s[0]+'</span>'}).join("")+'</div>'}
+function head(){return '<div class="e2-top"><button type="button" class="bk" data-back="1">\u2190 L\u1ed9 tr\u00ecnh</button><b>'+esc(run.m.t)+'</b></div>'+pills()+'<div id="e2s"></div>'}
+function runStep(){if(run.step>=STEPS.length)return finishMission();bodyEl.innerHTML=head();STEPS[run.step][1]($("e2s"),function(r){if(r){run.c+=r.c;run.t+=r.t}run.step++;runStep()})}
+function finishMission(){var acc=run.t?run.c/run.t:1,s=acc>=.9?3:acc>=.7?2:1,old=P.done[run.m.id]||0,xp=15+run.c*2+(s>old?(s-old)*5:0);
+ if(s>old)P.done[run.m.id]=s;P.words+=run.m.words.length;save();addXP(xp,"ho\u00e0n th\u00e0nh nhi\u1ec7m v\u1ee5");checkBadges();
+ bodyEl.innerHTML='<div class="e2-res"><div class="big">'+stars(s)+'</div><h3>Ho\u00e0n th\u00e0nh: '+esc(run.m.t)+'</h3><p>\u0110\u00fang '+run.c+'/'+run.t+' c\u00e2u ('+Math.round(acc*100)+'%) \u00b7 +'+xp+' XP</p><div class="e2-act"><button type="button" class="e2-btn o" data-again="1">L\u00e0m l\u1ea1i \u0111\u1ec3 l\u1ea5y th\u00eam sao</button><button type="button" class="e2-btn" data-back="1">V\u1ec1 l\u1ed9 tr\u00ecnh</button></div></div>'}
+function stepLearn(el,done){var W=run.m.words.slice(),i=0,f=false,know=0;
+ function d(){if(i>=W.length){addXP(10,"h\u1ecdc th\u1ebb");return done(null)}var w=W[i];
+  el.innerHTML='<div style="text-align:center;margin-bottom:6px;color:#64748b">Th\u1ebb '+(i+1)+'/'+W.length+' \u00b7 ch\u1ea1m th\u1ebb \u0111\u1ec3 l\u1eadt</div><div class="e2-fc" id="e2fc"><div class="w">'+esc(w.w)+' <button type="button" class="e2-btn o" style="padding:2px 10px" data-say="'+esc(w.w)+'">\ud83d\udd0a</button></div><div class="p">('+esc(w.p||"")+')</div>'+(f?'<div class="m">'+esc(w.vi)+'</div><div class="x">'+esc(w.ex)+'<br><small>'+esc(w.exvi||"")+'</small></div>':'<div class="m" style="opacity:.55">Ch\u1ea1m \u0111\u1ec3 xem ngh\u0129a</div>')+'</div><div class="e2-act"><button type="button" class="e2-btn o" id="e2no">Ch\u01b0a nh\u1edb</button><button type="button" class="e2-btn g" id="e2yes">\u0110\u00e3 nh\u1edb \u2713</button></div>';
+  $("e2fc").onclick=function(e){if(e.target.closest("[data-say]"))return;f=!f;if(f)speak(w.w);d()};
+  $("e2no").onclick=function(){f=false;W.push(W.splice(i,1)[0]);d()};
+  $("e2yes").onclick=function(){know++;f=false;i++;d()}}
+ d()}
+function stepMatch(el,done){var W=shuf(run.m.words).slice(0,6),A=shuf(W),B=shuf(W),sa=null,sb=null,ok=0,mis=0;
+ function d(){el.innerHTML='<p class="e2-q">Gh\u00e9p t\u1eeb ti\u1ebfng Anh v\u1edbi ngh\u0129a ti\u1ebfng Vi\u1ec7t</p><div class="e2-two"><div style="display:grid;gap:8px">'+A.map(function(w,i){return '<button type="button" data-a="'+i+'" class="'+(w.ok?"ok":sa===i?"sel":"")+'" '+(w.ok?"disabled":"")+'>'+esc(w.w)+'</button>'}).join("")+'</div><div style="display:grid;gap:8px">'+B.map(function(w,i){return '<button type="button" data-b="'+i+'" class="'+(w.ok?"ok":"")+'" '+(w.ok?"disabled":"")+'>'+esc(w.vi)+'</button>'}).join("")+'</div></div>';
+  el.onclick=function(e){var a=e.target.closest("[data-a]"),b=e.target.closest("[data-b]");if(a){sa=+a.dataset.a;speak(A[sa].w);d();return}
+   if(b&&sa!=null){var w=B[+b.dataset.b];if(w===A[sa]){w.ok=1;ok++;sa=null;if(ok>=W.length){addXP(0);return setTimeout(function(){done({c:Math.max(0,W.length-mis),t:W.length})},500)}d()}else{mis++;sa=null;d();var bs=el.querySelectorAll("[data-b]");bs[+b.dataset.b].classList.add("bad")}}}}
+ d()}
+function opts4(w,pool,key){var o=shuf(pool.filter(function(x){return x[key]!==w[key]})).slice(0,3);o.push(w);return shuf(o)}
+function allWords(){var a=[];(D().vocab||[]).forEach(function(x){a=a.concat(x.words)});return a}
+function mcq(el,qs,render,done){var i=0,c=0;
+ function d(){if(i>=qs.length)return done({c:c,t:qs.length});var q=qs[i];
+  el.innerHTML='<div style="color:#64748b;margin-bottom:4px">C\u00e2u '+(i+1)+'/'+qs.length+'</div>'+render(q);
+  el.onclick=function(e){var s=e.target.closest("[data-say]");if(s){speak(s.dataset.say);return}var b=e.target.closest(".e2-opt");if(!b||b.disabled)return;var good=b.dataset.k==="1";
+   Array.prototype.forEach.call(el.querySelectorAll(".e2-opt"),function(x){x.disabled=true;if(x.dataset.k==="1")x.classList.add("ok")});if(!good)b.classList.add("bad");if(good)c++;
+   el.insertAdjacentHTML("beforeend",'<div class="e2-fb '+(good?"ok":"bad")+'">'+(good?"Ch\u00ednh x\u00e1c! \ud83c\udf89":"Ch\u01b0a \u0111\u00fang. \u0110\u00e1p \u00e1n \u0111\u01b0\u1ee3c t\u00f4 xanh.")+'</div><div class="e2-act"><button type="button" class="e2-btn" id="e2nx">'+(i+1>=qs.length?"Xong":"Ti\u1ebfp theo")+'</button></div>');
+   $("e2nx").onclick=function(){i++;d()}};
+  if(q.say)speak(q.say)}
+ d()}
+function stepListen(el,done){var pool=allWords(),qs=shuf(run.m.words).slice(0,6).map(function(w){return {w:w,say:w.w,o:opts4(w,pool,"vi")}});
+ mcq(el,qs,function(q){return '<p class="e2-q">\ud83c\udfa7 Nghe v\u00e0 ch\u1ecdn ngh\u0129a \u0111\u00fang <button type="button" class="e2-btn o" style="padding:2px 12px" data-say="'+esc(q.w.w)+'">\ud83d\udd0a Nghe l\u1ea1i</button></p><div class="e2-opts">'+q.o.map(function(x){return '<button type="button" class="e2-opt" data-k="'+(x===q.w?1:0)+'">'+esc(x.vi)+'</button>'}).join("")+'</div>'},done)}
+function stepOrder(el,done){var S=shuf(run.m.words.filter(function(w){return w.ex&&w.ex.split(" ").length>=3&&w.ex.split(" ").length<=11})).slice(0,4);if(!S.length)return done(null);var i=0,c=0;
+ function d(){if(i>=S.length)return done({c:c,t:S.length});var w=S[i],punc=(w.ex.match(/[.?!]$/)||[""])[0],toks=w.ex.replace(/[.?!]$/,"").split(" "),pool=shuf(toks.map(function(t,k){return {t:t,k:k}})),ans=[];
+  function r(){el.innerHTML='<div style="color:#64748b">C\u00e2u '+(i+1)+'/'+S.length+'</div><p class="e2-q">S\u1eafp x\u1ebfp th\u00e0nh c\u00e2u \u0111\u00fang<br><small style="font-weight:500;color:#64748b">'+esc(w.exvi||"")+'</small></p><div class="e2-chips" id="e2a">'+ans.map(function(x,k){return '<button type="button" class="e2-chip" data-ua="'+k+'">'+esc(x.t)+'</button>'}).join("")+'</div><div class="e2-chips" style="border-style:solid">'+pool.map(function(x,k){return '<button type="button" class="e2-chip" data-up="'+k+'">'+esc(x.t)+'</button>'}).join("")+'</div><div class="e2-act"><button type="button" class="e2-btn" id="e2ck" '+(pool.length?"disabled":"")+'>Ki\u1ec3m tra</button></div>';
+   el.onclick=function(e){var a=e.target.closest("[data-ua]"),p=e.target.closest("[data-up]");if(p){ans.push(pool.splice(+p.dataset.up,1)[0]);r()}else if(a){pool.push(ans.splice(+a.dataset.ua,1)[0]);r()}};
+   $("e2ck").onclick=function(){var good=norm(ans.map(function(x){return x.t}).join(" "))===norm(toks.join(" "));if(good)c++;el.onclick=null;this.disabled=true;el.insertAdjacentHTML("beforeend",'<div class="e2-fb '+(good?"ok":"bad")+'">'+(good?"Ch\u00ednh x\u00e1c! \ud83c\udf89":"\u0110\u00e1p \u00e1n: "+esc(w.ex))+'</div><div class="e2-act"><button type="button" class="e2-btn" id="e2nx">'+(i+1>=S.length?"Xong":"Ti\u1ebfp theo")+'</button></div>');speak(w.ex);$("e2nx").onclick=function(){i++;d()}}}
+  r()}
+ d()}
+function stepFill(el,done){var S=shuf(run.m.words.filter(function(w){return w.ex&&new RegExp("\\b"+reEsc(w.w)+"\\b","i").test(w.ex)})).slice(0,5);if(!S.length)return done(null);var i=0,c=0;
+ function d(){if(i>=S.length)return done({c:c,t:S.length});var w=S[i],re=new RegExp("\\b"+reEsc(w.w)+"\\b","i");
+  el.innerHTML='<div style="color:#64748b">C\u00e2u '+(i+1)+'/'+S.length+'</div><p class="e2-q">\u0110i\u1ec1n t\u1eeb c\u00f2n thi\u1ebfu<br><small style="font-weight:500;color:#64748b">G\u1ee3i \u00fd: '+esc(w.vi)+'</small></p><p style="font-size:1.1rem">'+esc(w.ex.replace(re,"_____"))+'</p><input class="e2-in" id="e2i" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="G\u00f5 t\u1eeb ti\u1ebfng Anh"><div class="e2-act" style="justify-content:flex-start"><button type="button" class="e2-btn" id="e2ck">Ki\u1ec3m tra</button></div>';
+  $("e2i").focus();
+  function chk(){var inp=$("e2i");if(!inp||inp.disabled)return;var good=norm(inp.value)===norm(w.w);if(good)c++;inp.disabled=true;$("e2ck").disabled=true;el.insertAdjacentHTML("beforeend",'<div class="e2-fb '+(good?"ok":"bad")+'">'+(good?"Ch\u00ednh x\u00e1c! \ud83c\udf89":"\u0110\u00e1p \u00e1n: <b>"+esc(w.w)+"</b>")+'</div><div class="e2-act"><button type="button" class="e2-btn" id="e2nx">'+(i+1>=S.length?"Xong":"Ti\u1ebfp theo")+'</button></div>');speak(w.ex);$("e2nx").onclick=function(){i++;d()}}
+  $("e2ck").onclick=chk;$("e2i").onkeydown=function(e){if(e.key==="Enter")chk()}}
+ d()}
+
+/* ---------- trò chơi ---------- */
+var raceT=null;
+function viewGame(){clearInterval(raceT);bodyEl.innerHTML='<div class="e2-map"><button type="button" class="e2-node" data-g="mem"><b>\ud83e\udde9 Th\u1ebb tr\u00ed nh\u1edb</b><small>L\u1eadt th\u1ebb t\u00ecm c\u1eb7p t\u1eeb \u2013 ngh\u0129a</small></button><button type="button" class="e2-node" data-g="race"><b>\u26a1 \u0110ua 60 gi\u00e2y</b><small>\u0110\u1ecdc ngh\u0129a, ch\u1ecdn t\u1eeb ti\u1ebfng Anh nhanh nh\u1ea5t. K\u1ef7 l\u1ee5c: '+P.race+'</small></button></div><p class="e2-note">Tr\u00f2 ch\u01a1i d\u00f9ng t\u1eeb v\u1ef1ng c\u1ee7a l\u1edbp b\u1ea1n \u0111ang ch\u1ecdn.</p>'}
+function gameMem(){var W=shuf(allWords()).slice(0,6),cards=shuf(W.map(function(w,i){return {id:i,t:w.w}}).concat(W.map(function(w,i){return {id:i,t:w.vi}}))),open=[],moves=0,left=6,lock=false;
+ function d(){bodyEl.innerHTML='<div class="e2-top"><button type="button" class="bk" data-gback="1">\u2190 Tr\u00f2 ch\u01a1i</button><b>Th\u1ebb tr\u00ed nh\u1edb</b><span>S\u1ed1 l\u01b0\u1ee3t: '+moves+'</span></div><div class="e2-mem">'+cards.map(function(c,i){return '<button type="button" data-c="'+i+'" class="'+(c.m?"m":c.f?"f":"")+'">'+(c.m||c.f?esc(c.t):"?")+'</button>'}).join("")+'</div>';
+  bodyEl.onclick=function(e){var b=e.target.closest("[data-c]");if(!b||lock)return;var c=cards[+b.dataset.c];if(c.f||c.m)return;c.f=1;open.push(c);if(/^[a-z]/i.test(c.t)&&W[c.id].w===c.t)speak(c.t);
+   if(open.length===2){moves++;lock=true;d();var a=open[0],bb=open[1];if(a.id===bb.id){a.m=bb.m=1;a.f=bb.f=0;open=[];left--;lock=false;setTimeout(function(){if(left===0){P.games++;save();var xp=15+Math.max(0,12-moves)*2;addXP(xp,"th\u1ebb tr\u00ed nh\u1edb");checkBadges();bodyEl.innerHTML='<div class="e2-res"><div class="big">\ud83c\udf89</div><h3>Xong sau '+moves+' l\u01b0\u1ee3t!</h3><p>+'+xp+' XP</p><div class="e2-act"><button type="button" class="e2-btn" data-g="mem">Ch\u01a1i l\u1ea1i</button><button type="button" class="e2-btn o" data-gback="1">Tr\u00f2 ch\u01a1i kh\u00e1c</button></div></div>'}else d()},300)}else setTimeout(function(){a.f=bb.f=0;open=[];lock=false;d()},900)}else d()}}
+ d()}
+function gameRace(){var pool=allWords();if(pool.length<4)return;var t=60,score=0,streak=0,q=null;
+ function next(){var w=pool[Math.floor(Math.random()*pool.length)];q={w:w,o:opts4(w,pool,"w")};draw()}
+ function draw(){bodyEl.innerHTML='<div class="e2-top"><button type="button" class="bk" data-gback="1">\u2190 Tr\u00f2 ch\u01a1i</button><b>\u26a1 \u0110ua 60 gi\u00e2y</b><span>\u23f1 <b id="e2t">'+t+'</b>s \u00b7 \u0110i\u1ec3m: <b>'+score+'</b> \u00b7 Chu\u1ed7i: '+streak+'</span></div><p class="e2-q">'+esc(q.w.vi)+' = ?</p><div class="e2-opts">'+q.o.map(function(x){return '<button type="button" class="e2-opt" data-r="'+(x===q.w?1:0)+'">'+esc(x.w)+'</button>'}).join("")+'</div>'}
+ bodyEl.onclick=function(e){var b=e.target.closest("[data-r]");if(!b||t<=0)return;if(b.dataset.r==="1"){score+=1+(streak>=4?1:0);streak++;speak(q.w.w)}else{streak=0;score=Math.max(0,score-1)}next()};
+ clearInterval(raceT);next();raceT=setInterval(function(){t--;var e=$("e2t");if(e)e.textContent=Math.max(0,t);if(t<=0){clearInterval(raceT);P.games++;var rec=score>P.race;if(rec)P.race=score;save();var xp=Math.min(40,score*2);addXP(xp,"\u0111ua 60 gi\u00e2y");checkBadges();bodyEl.innerHTML='<div class="e2-res"><div class="big">\u26a1</div><h3>'+score+' \u0111i\u1ec3m'+(rec?" \u00b7 K\u1ef7 l\u1ee5c m\u1edbi! \ud83c\udfc6":"")+'</h3><p>+'+xp+' XP</p><div class="e2-act"><button type="button" class="e2-btn" data-g="race">Ch\u01a1i l\u1ea1i</button><button type="button" class="e2-btn o" data-gback="1">Tr\u00f2 ch\u01a1i kh\u00e1c</button></div></div>'}},1000)}
+
+/* ---------- luyện nói ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,spTopic=null,recNow=null;
+function viewSpeak(){var L=D().phrases||[];
+ if(spTopic==null){bodyEl.innerHTML='<p style="margin:0 0 10px"><b>Nghe m\u1eabu r\u1ed3i \u0111\u1ecdc to.</b> '+(SR?"Tr\u00ecnh duy\u1ec7t s\u1ebd nghe gi\u1ecdng b\u1ea1n v\u00e0 ch\u1ea5m m\u1ee9c \u0111\u1ed9 kh\u1edbp t\u1eebng t\u1eeb (c\u1ea7n cho ph\u00e9p micro).":"Tr\u00ecnh duy\u1ec7t n\u00e0y ch\u01b0a h\u1ed7 tr\u1ee3 nh\u1eadn gi\u1ecdng n\u00f3i. H\u00e3y d\u00f9ng Chrome/Edge \u0111\u1ec3 \u0111\u01b0\u1ee3c ch\u1ea5m \u0111i\u1ec3m; ho\u1eb7c luy\u1ec7n theo ki\u1ec3u nghe v\u00e0 t\u1ef1 \u0111\u00e1nh gi\u00e1.")+'</p><div class="e2-map">'+L.map(function(x,i){return '<button type="button" class="e2-node" data-sp="'+i+'"><b>'+esc(x.t)+'</b><small>'+x.items.length+' m\u1eabu c\u00e2u</small></button>'}).join("")+'</div>';return}
+ var x=L[spTopic];bodyEl.innerHTML='<div class="e2-top"><button type="button" class="bk" data-spb="1">\u2190 Ch\u1ee7 \u0111\u1ec1</button><b>'+esc(x.t)+'</b></div>'+x.items.map(function(it,k){return '<div class="e2-spk" data-k="'+k+'"><div class="t"><div class="en">'+esc(it.en)+'</div><div class="vi">'+esc(it.vi)+'</div><div class="res" id="e2r'+k+'"></div></div><button type="button" data-hear="'+k+'" title="Nghe m\u1eabu">\ud83d\udd0a</button><button type="button" data-slow="'+k+'" title="Nghe ch\u1eadm">\ud83d\udc22</button><button type="button" data-rec="'+k+'" title="'+(SR?"N\u00f3i":"\u0110\u00e3 \u0111\u1ecdc theo")+'">'+(SR?"\ud83c\udfa4":"\u2705")+'</button></div>'}).join("")}
+function scoreSay(target,heard){var T=norm(target).split(" "),H=norm(heard).split(" "),cnt={};H.forEach(function(w){cnt[w]=(cnt[w]||0)+1});var ok=0,marks=T.map(function(w){if(cnt[w]>0){cnt[w]--;ok++;return [w,1]}return [w,0]});return {pct:Math.round(100*ok/T.length),marks:marks}}
+function doRec(k,btn){var x=(D().phrases||[])[spTopic].items[k],out=$("e2r"+k),key=band()+spTopic+"_"+k;
+ if(!SR){if(!P.spd[key]){P.spd[key]=1;P.spk++;save();addXP(2,"luy\u1ec7n \u0111\u1ecdc");checkBadges()}out.innerHTML='<span class="e2-w g">\u0110\u00e3 luy\u1ec7n</span>';return}
+ if(recNow){try{recNow.stop()}catch(e){}recNow=null;return}
+ var r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=3;recNow=r;btn.classList.add("rec");out.innerHTML='<i style="color:#64748b">\u0110ang nghe... h\u00e3y n\u00f3i to, r\u00f5 r\u00e0ng</i>';var got=false;
+ r.onresult=function(e){got=true;var best=null;for(var i=0;i<e.results[0].length;i++){var s=scoreSay(x.en,e.results[0][i].transcript);if(!best||s.pct>best.s.pct)best={s:s,t:e.results[0][i].transcript}}
+  var s=best.s;out.innerHTML=s.marks.map(function(m){return '<span class="e2-w '+(m[1]?"g":"r")+'">'+esc(m[0])+'</span>'}).join("")+'<div style="margin-top:4px;font-weight:700;color:'+(s.pct>=80?"#166534":"#92400e")+'">'+s.pct+'% \u00b7 '+(s.pct>=80?"Tuy\u1ec7t v\u1eddi! \ud83c\udf89":s.pct>=50?"Kh\u00e1 t\u1ed1t, th\u1eed l\u1ea1i nh\u00e9!":"Nghe m\u1eabu r\u1ed3i th\u1eed l\u1ea1i nh\u00e9.")+'</div><small style="color:#64748b">M\u00e1y nghe \u0111\u01b0\u1ee3c: '+esc(best.t)+'</small>';
+  if(s.pct>=80&&!P.spd[key]){P.spd[key]=1;P.spk++;save();addXP(5,"n\u00f3i chu\u1ea9n");checkBadges()}};
+ r.onerror=function(e){got=true;out.innerHTML='<span style="color:#991b1b">'+(e.error==="not-allowed"?"B\u1ea1n c\u1ea7n cho ph\u00e9p d\u00f9ng micro cho trang n\u00e0y.":"Kh\u00f4ng nh\u1eadn \u0111\u01b0\u1ee3c gi\u1ecdng n\u00f3i ("+esc(e.error)+"). Th\u1eed l\u1ea1i nh\u00e9.")+'</span>'};
+ r.onend=function(){btn.classList.remove("rec");recNow=null;if(!got)out.innerHTML='<span style="color:#92400e">M\u00ecnh ch\u01b0a nghe th\u1ea5y g\u00ec. B\u1ea5m \ud83c\udfa4 v\u00e0 n\u00f3i l\u1ea1i nh\u00e9.</span>'};
+ try{r.start()}catch(e){btn.classList.remove("rec");recNow=null}}
+
+/* ---------- nhập vai ---------- */
+var ROLES=[
+{id:"r1",ic:"\ud83c\udf5c",t:"G\u1ecdi m\u00f3n \u1edf qu\u00e1n \u0103n",who:"Waiter",turns:[
+["Good evening! Are you ready to order?","Ch\u00e0o bu\u1ed5i t\u1ed1i! B\u1ea1n s\u1eb5n s\u00e0ng g\u1ecdi m\u00f3n ch\u01b0a?",[["Yes, I'd like a bowl of beef noodles, please.",1,"L\u1ecbch s\u1ef1 v\u1edbi I'd like ... please."],["Beef noodles, give me.",0,"Sai tr\u1eadt t\u1ef1 v\u00e0 thi\u1ebfu l\u1ecbch s\u1ef1."],["Yes, I want beef noodles now.",0,"Ng\u1eef ph\u00e1p \u0111\u00fang nh\u01b0ng nghe c\u1ed9c l\u1ed1c; n\u00ean d\u00f9ng I'd like ... please."]]],
+["Would you like something to drink?","B\u1ea1n mu\u1ed1n u\u1ed1ng g\u00ec kh\u00f4ng?",[["No, I'm drinking.",0,"Sai ngh\u0129a: c\u00e2u n\u00e0y n\u00f3i \u0111ang u\u1ed1ng."],["Orange juice is delicious I.",0,"Sai tr\u1eadt t\u1ef1 t\u1eeb."],["Yes, a glass of orange juice, please.",1,"Tr\u1ea3 l\u1eddi \u0111\u00fang v\u00e0 l\u1ecbch s\u1ef1."]]],
+["Here you are. Enjoy your meal!","\u0110\u00e2y l\u00e0 m\u00f3n c\u1ee7a b\u1ea1n. Ch\u00fac ngon mi\u1ec7ng!",[["You are welcome.",0,"\u0110\u00e2y l\u00e0 c\u00e2u \u0111\u00e1p l\u1ea1i l\u1eddi c\u1ea3m \u01a1n, kh\u00f4ng ph\u1ea3i l\u1eddi c\u1ea3m \u01a1n."],["Thank you very much!",1,"\u0110\u00fang, c\u1ea3m \u01a1n nh\u00e2n vi\u00ean ph\u1ee5c v\u1ee5."],["Sorry, I am late.",0,"Kh\u00f4ng ph\u00f9 h\u1ee3p t\u00ecnh hu\u1ed1ng."]]],
+["Is everything OK with your meal?","M\u00f3n \u0103n c\u00f3 \u1ed5n kh\u00f4ng \u1ea1?",[["No, I am hungry yesterday.",0,"Sai th\u00ec v\u00e0 kh\u00f4ng h\u1ee3p ng\u1eef c\u1ea3nh."],["Yes, I have the bill.",0,"Kh\u00f4ng tr\u1ea3 l\u1eddi \u0111\u00fang c\u00e2u h\u1ecfi."],["Yes, it's delicious. Could I have the bill, please?",1,"Khen m\u00f3n \u0103n r\u1ed3i xin t\u00ednh ti\u1ec1n r\u1ea5t t\u1ef1 nhi\u00ean."]]]]},
+{id:"r2",ic:"\ud83e\udded",t:"H\u1ecfi \u0111\u01b0\u1eddng",who:"Passer-by",turns:[
+["Hello! Can I help you?","Xin ch\u00e0o! T\u00f4i gi\u00fap g\u00ec \u0111\u01b0\u1ee3c cho b\u1ea1n?",[["Where post office is?",0,"Sai tr\u1eadt t\u1ef1 c\u00e2u h\u1ecfi."],["Tell me the post office now.",0,"Nghe nh\u01b0 ra l\u1ec7nh, kh\u00f4ng l\u1ecbch s\u1ef1."],["Excuse me, where is the post office?",1,"Excuse me + c\u00e2u h\u1ecfi \u0111\u00fang l\u00e0 c\u00e1ch h\u1ecfi \u0111\u01b0\u1eddng l\u1ecbch s\u1ef1."]]],
+["Go straight, and then turn left at the traffic lights.","\u0110i th\u1eb3ng r\u1ed3i r\u1ebd tr\u00e1i \u1edf \u0111\u00e8n giao th\u00f4ng.",[["Is it far from here?",1,"C\u00e2u h\u1ecfi kho\u1ea3ng c\u00e1ch \u0111\u00fang v\u00e0 t\u1ef1 nhi\u00ean."],["It is far yesterday?",0,"Sai th\u00ec v\u00e0 sai ng\u1eef c\u1ea3nh."],["How far you are?",0,"Sai c\u1ea5u tr\u00fac: How far is it?"]]],
+["No, it's only five minutes on foot.","Kh\u00f4ng, ch\u1ec9 n\u0103m ph\u00fat \u0111i b\u1ed9 th\u00f4i.",[["Great! You're welcome.",0,"You're welcome l\u00e0 c\u00e2u \u0111\u00e1p l\u1ea1i l\u1eddi c\u1ea3m \u01a1n."],["Great! Thank you for your help.",1,"\u0110\u00fang, c\u1ea3m \u01a1n ng\u01b0\u1eddi \u0111\u00e3 ch\u1ec9 \u0111\u01b0\u1eddng."],["Great! I'm sorry.",0,"Kh\u00f4ng c\u1ea7n xin l\u1ed7i \u1edf \u0111\u00e2y."]]],
+["You're welcome. Have a nice day!","Kh\u00f4ng c\u00f3 g\u00ec. Ch\u00fac b\u1ea1n m\u1ed9t ng\u00e0y t\u1ed1t l\u00e0nh!",[["Yes, I have a nice day.",0,"Kh\u00f4ng ph\u1ea3i c\u00e1ch \u0111\u00e1p l\u1ea1i l\u1eddi ch\u00fac."],["I'm fine, thanks.",0,"Tr\u1ea3 l\u1eddi cho How are you?, kh\u00f4ng h\u1ee3p \u1edf \u0111\u00e2y."],["You too. Goodbye!",1,"\u0110\u00e1p l\u1ea1i l\u1eddi ch\u00fac r\u1ea5t chu\u1ea9n."]]]]},
+{id:"r3",ic:"\ud83c\udfe5",t:"Kh\u00f4ng kh\u1ecfe \u2013 g\u1eb7p b\u00e1c s\u0129",who:"Doctor",turns:[
+["Hello. What's the matter?","Ch\u00e0o em. Em b\u1ecb sao v\u1eady?",[["I have a headache and a sore throat.",1,"D\u00f9ng have + b\u1ec7nh \u0111\u1ec3 n\u00f3i tri\u1ec7u ch\u1ee9ng."],["I am headache.",0,"Kh\u00f4ng d\u00f9ng am + headache; d\u00f9ng have a headache."],["My head is eat.",0,"Sai t\u1eeb v\u00e0 sai ngh\u0129a."]]],
+["Do you have a fever?","Em c\u00f3 b\u1ecb s\u1ed1t kh\u00f4ng?",[["Yes, I am a fever.",0,"Ph\u1ea3i l\u00e0 I have a fever."],["No, I have fever yes.",0,"M\u00e2u thu\u1eabn v\u00e0 sai c\u1ea5u tr\u00fac."],["Yes, I think so. I feel hot.",1,"Tr\u1ea3 l\u1eddi \u0111\u00fang v\u00e0 th\u00eam tri\u1ec7u ch\u1ee9ng."]]],
+["You should rest and drink a lot of water.","Em n\u00ean ngh\u1ec9 ng\u01a1i v\u00e0 u\u1ed1ng nhi\u1ec1u n\u01b0\u1edbc.",[["OK, I should to rest.",0,"After should d\u00f9ng \u0111\u1ed9ng t\u1eeb nguy\u00ean m\u1eabu, kh\u00f4ng c\u00f3 to."],["OK, I will. Should I take any medicine?",1,"\u0110\u1ed3ng \u00fd v\u00e0 h\u1ecfi th\u00eam r\u1ea5t t\u1ef1 nhi\u00ean."],["No, thank you. I am rest.",0,"Sai ng\u1eef ph\u00e1p."]]],
+["Take this medicine twice a day, and don't eat too much ice cream.","U\u1ed1ng thu\u1ed1c n\u00e0y hai l\u1ea7n m\u1ed9t ng\u00e0y, v\u00e0 \u0111\u1eebng \u0103n qu\u00e1 nhi\u1ec1u kem.",[["Thank you, I'll eat ice cream.",0,"M\u00e2u thu\u1eabn v\u1edbi l\u1eddi d\u1eb7n."],["Sorry, doctor, I eat much ice cream.",0,"Kh\u00f4ng \u0111\u00e1p l\u1ea1i l\u1eddi d\u1eb7n."],["Thank you, doctor. I'll follow your advice.",1,"C\u1ea3m \u01a1n v\u00e0 h\u1ee9a l\u00e0m theo l\u1eddi khuy\u00ean."]]]]},
+{id:"r4",ic:"\ud83c\udfb8",t:"S\u1edf th\u00edch v\u00e0 c\u00e2u l\u1ea1c b\u1ed9",who:"Lan",turns:[
+["Hi! What do you do in your free time?","Ch\u00e0o! L\u00fac r\u1ea3nh b\u1ea1n l\u00e0m g\u00ec?",[["I am like play the guitar.",0,"Sai: I like playing the guitar."],["I like playing the guitar and collecting stamps.",1,"like + V-ing \u0111\u00fang."],["In my free time is guitar I.",0,"Sai tr\u1eadt t\u1ef1 t\u1eeb."]]],
+["That sounds interesting! How often do you play it?","Nghe th\u00fa v\u1ecb \u0111\u1ea5y! B\u1ea1n ch\u01a1i bao l\u00e2u m\u1ed9t l\u1ea7n?",[["I play it for three weeks.",0,"for + kho\u1ea3ng th\u1eddi gian tr\u1ea3 l\u1eddi How long, kh\u00f4ng ph\u1ea3i How often."],["I play it three time week.",0,"Ph\u1ea3i l\u00e0 three times a week."],["I play it three times a week.",1,"Ch\u1ec9 t\u1ea7n su\u1ea5t, \u0111\u00fang v\u1edbi How often."]]],
+["Would you like to join our music club?","B\u1ea1n c\u00f3 mu\u1ed1n tham gia CLB \u00e2m nh\u1ea1c kh\u00f4ng?",[["Sure! That sounds great. When do you meet?",1,"\u0110\u1ed3ng \u00fd v\u00e0 h\u1ecfi th\u00eam gi\u1edd sinh ho\u1ea1t."],["Sure! I'm joining yesterday.",0,"Sai th\u00ec."],["No, I would like.",0,"Thi\u1ebfu t\u00e2n ng\u1eef v\u00e0 m\u00e2u thu\u1eabn."]]],
+["We meet every Friday afternoon at 4 o'clock.","Ch\u00fang m\u00ecnh h\u1ecdp chi\u1ec1u th\u1ee9 S\u00e1u h\u1eb1ng tu\u1ea7n l\u00fac 4 gi\u1edd.",[["Great! See you last Friday.",0,"last Friday l\u00e0 qu\u00e1 kh\u1ee9."],["Great! I saw you on Friday tomorrow.",0,"Sai th\u00ec."],["Great! I'll see you on Friday.",1,"Th\u00ec t\u01b0\u01a1ng lai \u0111\u00fang."]]]]},
+{id:"r5",ic:"\ud83d\udecd\ufe0f",t:"Mua s\u1eafm",who:"Shop assistant",turns:[
+["Good morning. Can I help you?","Ch\u00e0o bu\u1ed5i s\u00e1ng. T\u00f4i gi\u00fap g\u00ec \u0111\u01b0\u1ee3c cho b\u1ea1n?",[["Yes, I look a blue T-shirt.",0,"look kh\u00f4ng c\u00f3 ngh\u0129a t\u00ecm ki\u1ebfm; d\u00f9ng I'm looking for."],["Yes, please. I'm looking for a blue T-shirt.",1,"\u0110\u00fang m\u1eabu c\u00e2u khi mua s\u1eafm."],["No, I help you.",0,"Sai ngh\u0129a."]]],
+["What size do you need?","B\u1ea1n c\u1ea7n c\u1ee1 n\u00e0o?",[["I'm eleven size.",0,"Kh\u00f4ng n\u00f3i nh\u01b0 v\u1eady."],["Size is me M.",0,"Sai tr\u1eadt t\u1ef1."],["I think size M.",1,"T\u1ef1 nhi\u00ean, ng\u1eafn g\u1ecdn."]]],
+["Here you are. It's 150,000 dong.","\u0110\u00e2y \u1ea1. Gi\u00e1 150.000 \u0111\u1ed3ng.",[["Cheaper, you have?",0,"Sai tr\u1eadt t\u1ef1 c\u00e2u h\u1ecfi."],["That's a bit expensive. Do you have a cheaper one?",1,"M\u1eb7c c\u1ea3 l\u1ecbch s\u1ef1."],["It is expensive I no like.",0,"Sai ng\u1eef ph\u00e1p."]]],
+["Yes, this one is 100,000 dong.","C\u00f3, c\u00e1i n\u00e0y 100.000 \u0111\u1ed3ng.",[["OK, I take it yesterday.",0,"Sai th\u00ec."],["OK, I'll taking it.",0,"Sau will d\u00f9ng \u0111\u1ed9ng t\u1eeb nguy\u00ean m\u1eabu: I'll take it."],["OK, I'll take it. Here is the money.",1,"Quy\u1ebft \u0111\u1ecbnh mua r\u1ea5t t\u1ef1 nhi\u00ean."]]]]},
+{id:"r6",ic:"\ud83e\uddf9",t:"Ho\u1ea1t \u0111\u1ed9ng t\u00ecnh nguy\u1ec7n",who:"Teacher",turns:[
+["Our class will clean the beach this Sunday. Would you like to help?","L\u1edbp s\u1ebd d\u1ecdn b\u00e3i bi\u1ec3n Ch\u1ee7 nh\u1eadt n\u00e0y. Em c\u00f3 mu\u1ed1n gi\u00fap kh\u00f4ng?",[["Yes, I'd love to the beach.",0,"Thi\u1ebfu \u0111\u1ed9ng t\u1eeb sau to."],["No, I would clean.",0,"Tr\u1ea3 l\u1eddi m\u00e2u thu\u1eabn."],["Yes, I'd love to. What time should we meet?",1,"\u0110\u1ed3ng \u00fd v\u00e0 h\u1ecfi gi\u1edd t\u1eadp trung."]]],
+["We'll meet at 7 a.m. at the school gate.","Ch\u00fang ta g\u1eb7p l\u00fac 7 gi\u1edd s\u00e1ng \u1edf c\u1ed5ng tr\u01b0\u1eddng.",[["OK. I meet you at 7 p.m. yesterday.",0,"Sai gi\u1edd v\u00e0 sai th\u00ec."],["OK. Should I bring anything?",1,"H\u1ecfi c\u1ea7n mang g\u00ec l\u00e0 ph\u00f9 h\u1ee3p."],["OK. Where gate?",0,"Thi\u1ebfu c\u1ea5u tr\u00fac c\u00e2u, v\u00e0 \u0111\u00e3 bi\u1ebft c\u1ed5ng tr\u01b0\u1eddng."]]],
+["Please bring gloves and a bottle of water.","H\u00e3y mang g\u0103ng tay v\u00e0 m\u1ed9t chai n\u01b0\u1edbc.",[["Sure, I bring gloves yesterday.",0,"Sai th\u00ec."],["Sure, I'm gloves.",0,"Sai ngh\u0129a."],["Sure, I'll bring them.",1,"\u0110\u00fang, th\u00ec t\u01b0\u01a1ng lai."]]],
+["Thank you for helping our community!","C\u1ea3m \u01a1n em \u0111\u00e3 gi\u00fap c\u1ed9ng \u0111\u1ed3ng!",[["You're welcome to me.",0,"Kh\u00f4ng t\u1ef1 nhi\u00ean."],["It's my pleasure. I enjoy helping others.",1,"Nh\u1eadn l\u1eddi c\u1ea3m \u01a1n r\u1ea5t t\u1ef1 nhi\u00ean."],["Please, help me others.",0,"Sai ngh\u0129a."]]]]},
+{id:"r7",ic:"\ud83d\udcde",t:"G\u1ecdi \u0111i\u1ec7n h\u1eb9n b\u1ea1n",who:"Nam",turns:[
+["Hello? This is Nam.","A l\u00f4? M\u00ecnh l\u00e0 Nam.",[["Hello, Nam is Minh.",0,"Sai: This is Minh."],["Hi, Nam. This is Minh. Are you free this Saturday?",1,"Gi\u1edbi thi\u1ec7u r\u1ed3i h\u1ecfi, r\u1ea5t t\u1ef1 nhi\u00ean."],["Hi, Nam. You free Saturday this?",0,"Sai tr\u1eadt t\u1ef1."]]],
+["Yes, I am. What do you want to do?","\u00d9, r\u1ea3nh. B\u1ea1n mu\u1ed1n l\u00e0m g\u00ec?",[["We go cinema let's.",0,"Sai tr\u1eadt t\u1ef1."],["Let's going to the cinema.",0,"Sau Let's d\u00f9ng \u0111\u1ed9ng t\u1eeb nguy\u00ean m\u1eabu."],["Let's go to the cinema.",1,"R\u1ee7 b\u1ea1n \u0111\u00fang c\u1ea5u tr\u00fac."]]],
+["Good idea! What time shall we meet?","Hay \u0111\u00f3! M\u1ea5y gi\u1edd m\u00ecnh g\u1eb7p?",[["How about 2 p.m. yesterday?",0,"yesterday l\u00e0 qu\u00e1 kh\u1ee9."],["At 2 p.m. is good about.",0,"Sai tr\u1eadt t\u1ef1."],["How about 2 p.m. in front of the cinema?",1,"\u0110\u1ec1 xu\u1ea5t gi\u1edd v\u00e0 \u0111\u1ecba \u0111i\u1ec3m."]]],
+["OK. See you then!","\u0110\u01b0\u1ee3c r\u1ed3i. H\u1eb9n g\u1eb7p l\u1ea1i nh\u00e9!",[["Bye, I see you last Saturday.",0,"last Saturday l\u00e0 qu\u00e1 kh\u1ee9."],["See you then yesterday!",0,"Sai ng\u1eef c\u1ea3nh."],["See you on Saturday. Bye!",1,"Ch\u00e0o t\u1ea1m bi\u1ec7t chu\u1ea9n."]]]]}
+];
+var rl=null;
+function viewRole(){rl=null;bodyEl.innerHTML='<p style="margin:0 0 10px"><b>\u0110\u00f3ng vai trong t\u00ecnh hu\u1ed1ng \u0111\u1eddi s\u1ed1ng.</b> Nghe ng\u01b0\u1eddi kia n\u00f3i r\u1ed3i ch\u1ecdn c\u00e2u tr\u1ea3 l\u1eddi t\u1ef1 nhi\u00ean v\u00e0 \u0111\u00fang ng\u1eef ph\u00e1p nh\u1ea5t.</p><div class="e2-map">'+ROLES.map(function(r,i){return '<button type="button" class="e2-node'+(P.rs[r.id]?" done":"")+'" data-ro="'+i+'"><b>'+r.ic+" "+esc(r.t)+'</b><small>'+r.turns.length+' l\u01b0\u1ee3t \u00b7 '+esc(r.who)+'</small><span class="e2-stars">'+stars(P.rs[r.id]||0)+'</span></button>'}).join("")+'</div>'}
+function roleStart(i){rl={r:ROLES[i],i:0,log:[],first:0,tried:false};roleDraw()}
+function roleDraw(){var r=rl.r,t=r.turns[rl.i];
+ var chat=rl.log.map(function(l){return '<div class="e2-b '+l[0]+'">'+esc(l[1])+(l[2]?'<small>'+esc(l[2])+'</small>':'')+'</div>'}).join("");
+ var cur='<div class="e2-b n">\ud83d\udde3\ufe0f <b>'+esc(r.who)+':</b> '+esc(t[0])+' <button type="button" class="e2-btn o" style="padding:0 8px" data-say="'+esc(t[0])+'">\ud83d\udd0a</button><small>'+esc(t[1])+'</small></div>';
+ bodyEl.innerHTML='<div class="e2-top"><button type="button" class="bk" data-roback="1">\u2190 T\u00ecnh hu\u1ed1ng</button><b>'+r.ic+' '+esc(r.t)+'</b><span>L\u01b0\u1ee3t '+(rl.i+1)+'/'+r.turns.length+'</span></div><div class="e2-chat">'+chat+cur+'</div><div class="e2-q" style="font-size:1rem">B\u1ea1n tr\u1ea3 l\u1eddi th\u1ebf n\u00e0o?</div><div class="e2-opts" id="e2o">'+shuf(t[2].map(function(o,k){return k})).map(function(k){var o=t[2][k];return '<button type="button" class="e2-opt" data-o="'+k+'">'+esc(o[0])+'</button>'}).join("")+'</div><div id="e2rf"></div>';
+ if(!rl.tried)speak(t[0])}
+function roleAnswer(btn){var r=rl.r,t=r.turns[rl.i],o=t[2][+btn.dataset.o],f=$("e2rf");
+ if(!o[1]){btn.disabled=true;btn.classList.add("bad");rl.tried=true;f.innerHTML='<div class="e2-fb bad">\ud83d\udca1 '+esc(o[2])+' Th\u1eed l\u1ea1i nh\u00e9!</div>';return}
+ if(!rl.tried){rl.first++;}
+ rl.log.push(["n",r.who+": "+t[0],t[1]]);rl.log.push(["u",o[0],o[2]]);speak(o[0]);rl.tried=false;rl.i++;
+ if(rl.i>=r.turns.length)return roleEnd();
+ roleDraw()}
+function roleEnd(){var r=rl.r,n=r.turns.length,ratio=rl.first/n,s=ratio>=1?3:ratio>=.75?2:1,old=P.rs[r.id]||0,xp=10+rl.first*5;if(!old)P.roles++;if(s>old)P.rs[r.id]=s;save();addXP(xp,"nh\u1eadp vai");checkBadges();
+ var chat=rl.log.map(function(l){return '<div class="e2-b '+l[0]+'">'+esc(l[1])+(l[2]?'<small>'+esc(l[2])+'</small>':'')+'</div>'}).join("");
+ bodyEl.innerHTML='<div class="e2-chat">'+chat+'</div><div class="e2-res"><div class="big">'+stars(s)+'</div><h3>Ho\u00e0n th\u00e0nh vai di\u1ec5n!</h3><p>\u0110\u00fang ngay l\u1ea7n \u0111\u1ea7u: '+rl.first+'/'+n+' \u00b7 +'+xp+' XP</p><div class="e2-act"><button type="button" class="e2-btn o" data-ro="'+ROLES.indexOf(r)+'">Di\u1ec5n l\u1ea1i</button><button type="button" class="e2-btn" data-roback="1">T\u00ecnh hu\u1ed1ng kh\u00e1c</button></div></div>'}
+
+/* ---------- sự kiện ---------- */
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest("#ee2"))return;var b;
+ if((b=t.closest("#e2n button"))){clearInterval(raceT);bodyEl.onclick=null;if(recNow){try{recNow.stop()}catch(x){}}setMode(b.dataset.m);return}
+ if((b=t.closest("[data-mi]"))){startMission(+b.dataset.mi);return}
+ if(t.closest("[data-back]")){viewMap();return}
+ if(t.closest("[data-again]")){startMission(run.i);return}
+ if((b=t.closest("[data-say]"))&&!bodyEl.onclick){speak(b.dataset.say);return}
+ if((b=t.closest("[data-g]"))){bodyEl.onclick=null;if(b.dataset.g==="mem")gameMem();else gameRace();return}
+ if(t.closest("[data-gback]")){bodyEl.onclick=null;viewGame();return}
+ if((b=t.closest("[data-sp]"))){spTopic=+b.dataset.sp;viewSpeak();return}
+ if(t.closest("[data-spb]")){spTopic=null;viewSpeak();return}
+ if((b=t.closest("[data-hear]"))){speak(D().phrases[spTopic].items[+b.dataset.hear].en,.9);return}
+ if((b=t.closest("[data-slow]"))){speak(D().phrases[spTopic].items[+b.dataset.slow].en,.55);return}
+ if((b=t.closest("[data-rec]"))){doRec(+b.dataset.rec,b);return}
+ if((b=t.closest("[data-ro]"))){roleStart(+b.dataset.ro);return}
+ if(t.closest("[data-roback]")){viewRole();return}
+ if((b=t.closest("#e2o .e2-opt"))&&rl){roleAnswer(b);return}
+ if((b=t.closest("[data-say]"))){speak(b.dataset.say);return}
+},false);
+
+/* ---------- khởi động / đổi lớp ---------- */
+function tick(){var sec=$("english-everyday");if(!sec)return;if(!$("ee2")){build()}
+ var b=band()+gradeNow();if(lastBand!==null&&lastBand!==b&&$("ee2")){spTopic=null;if(mode==="map")viewMap();else if(mode==="speak")viewSpeak();else if(mode==="game")viewGame();drawHdr()}lastBand=b}
+setInterval(tick,800);tick();
+})();
+</script>
+</body></html>
